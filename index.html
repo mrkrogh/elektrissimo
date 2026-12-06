@@ -7,7 +7,8 @@
 <meta name="description" content="Øvingsside for Elektro VG1: Ohms lov, effekt, serie/parallell, resistivitet, spenningsfall, kabelberegning, motor, symboler og styrestrøm.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#667085;--pri:#2563eb;--pri2:#1d4ed8;--ok:#15803d;--okbg:#e8f7ee;--err:#b42318;--errbg:#fdeceb;--warnbg:#fff7e0;--line:#e3e7ef;--accent:#f59e0b;--live:#e11d48;--r:14px}
+/* varmere, roligere palett */
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--muted:#667085;--pri:#4f46e5;--pri2:#4338ca;--ok:#15803d;--okbg:#e8f7ee;--err:#c2410c;--errbg:#fff4ea;--warnbg:#fff7e0;--line:#e3e7ef;--accent:#f59e0b;--live:#e11d48;--r:14px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
@@ -235,6 +236,45 @@ li.ferdig .oktknapp{opacity:.7}
 .symcell .merke{display:block;font-size:13px;margin-top:2px}
 .symcell.mest{background:#eaf7ee}
 .ferdigokt .btn{margin-top:8px;width:100%}
+
+/* ---- Motiverende utseende ---- */
+body{background:linear-gradient(180deg,#eef2ff 0,#f4f6fb 260px,#f4f6fb 100%)}
+header.top{background:linear-gradient(90deg,#1e1b4b,#312e81)}
+.hero{background:linear-gradient(135deg,#0f766e 0%,#4f46e5 60%,#7c3aed 100%);box-shadow:0 10px 30px rgba(79,70,229,.25);border-radius:20px}
+.hero .btn.pri{background:#fff;color:#3730a3;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.hilsen{font-size:15px;opacity:.9;margin-bottom:2px}
+.planbar{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:10px 0 14px}
+.planbar span{display:block;height:100%;background:linear-gradient(90deg,#fde68a,#facc15);border-radius:8px;min-width:4%;transition:width .6s}
+.statrad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}
+.stat b{font-size:22px;line-height:1.1}.stat span{font-size:11.5px;opacity:.9;line-height:1.2;margin-top:2px}
+.btnsub{display:block;font-size:13px;font-weight:500;opacity:.75}
+.oppmuntring{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin:12px 0 4px;font-size:15px}
+.navnrad{display:flex;gap:6px;margin-top:10px}.navninp{flex:1;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:none}
+.navnrad .btn{min-height:40px}
+.oppg,.laer,.tema,.vk,.tipsboks,.skjema,.sim,.okthode,.gk{border-radius:18px}
+.oppg{box-shadow:0 2px 10px rgba(49,46,129,.07)}
+.btn{border-radius:14px}
+.btn.pri{background:linear-gradient(135deg,#4f46e5,#6d28d9);border:none;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.mco.valgt{background:#eef2ff}
+.felt.nei input{border-color:#fb923c;background:#fff7ed}
+.feilmsg{color:#c2410c}
+.ros{color:#047857;animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.felt.ok .okmsg{display:inline-block;animation:pop .3s ease-out}
+.mbar{height:10px}.mbar .lav{background:linear-gradient(90deg,#fb923c,#f59e0b)}.mbar .mid{background:linear-gradient(90deg,#facc15,#a3e635)}.mbar .hoy{background:linear-gradient(90deg,#22c55e,#14b8a6)}
+.mlbl{font-size:12.5px;color:var(--muted)}
+.tema{transition:transform .15s}.tema:active{transform:scale(.97)}
+li.naa .oktknapp{border:2px solid var(--pri);background:linear-gradient(90deg,#eef2ff,#f5f3ff);box-shadow:0 4px 14px rgba(79,70,229,.15)}
+li.ferdig .oktknapp{opacity:1;background:#ecfdf5;border-color:#a7f3d0}
+.ferdigokt .stor{animation:pop .5s ease-out}
+.stolt{font-weight:700;color:#4338ca}
+.prikker span.naa{background:var(--pri)}
+.fbar span{background:linear-gradient(90deg,#14b8a6,#6366f1)}
+.konfetti{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+.konfetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
 </head>
@@ -1333,7 +1373,18 @@ function topp() { window.scrollTo(0, 0); }
 
 /* ---------- Mestring ---------- */
 function mest(id) { return S.m[id] || 0; }
+const OPPMUNTRING = ['Det er helt normalt å bomme i starten – det er akkurat sånn hjernen lærer.', 'Hver oppgave du prøver, gjør den neste litt lettere.', 'Du trenger ikke kunne alt i dag. Bare litt mer enn i går.', 'Feil nå betyr færre feil på prøven.', 'Står du fast? Hint er lov – det er en del av læringen.', 'Korte økter med pauser slår lange økter. Du gjør det riktig.', 'Alle som kan dette i dag, har en gang ikke kunnet det.', 'Det du øver på i dag, sitter bedre etter en natts søvn.'];
+function idag() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function telle(q) { S.st = S.st || { n: 0, f: 0, dager: [] }; S.st.n++; if (q >= 1) S.st.f++; if (S.st.dager.indexOf(idag()) < 0) S.st.dager.push(idag()); }
+function konfetti() {
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { }
+  const farger = ['#14b8a6', '#6366f1', '#f59e0b', '#ec4899', '#22c55e', '#3b82f6'];
+  const box = document.createElement('div'); box.className = 'konfetti';
+  for (let i = 0; i < 70; i++) { const k = document.createElement('i'); k.style.left = Math.random() * 100 + '%'; k.style.background = farger[i % farger.length]; k.style.animationDelay = Math.random() * 0.4 + 's'; k.style.animationDuration = 1.6 + Math.random() * 1.2 + 's'; k.style.transform = 'rotate(' + Math.random() * 360 + 'deg)'; box.appendChild(k); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3200);
+}
 function oppdaterMestring(id, q) {
+  telle(q);
   let s = mest(id);
   if (q >= 1) s += (1 - s) * 0.4;
   else if (q >= 0.5) s += Math.max(0, 0.75 - s) * 0.3;
@@ -1349,7 +1400,7 @@ function velgGen(topics, sist) {
 }
 
 const ROS = ['Riktig! 🎉', 'Helt rett! ✅', 'Bra jobba! 💪', 'Sånn ja! ⭐', 'Perfekt! 👏', 'Du har taket på dette! 🔥'];
-const FEIL = ['Ikke helt – prøv igjen.', 'Nesten! Sjekk utregningen en gang til.', 'Ikke riktig ennå. Du klarer det!'];
+const FEIL = ['Ikke helt ennå – prøv igjen 🙂', 'Nesten! Sjekk utregningen en gang til.', 'Ikke riktig ennå – du er på vei!'];
 
 /* ---------- Oppgave-renderer ---------- */
 /* opts: {mode:'ov'|'prove', genId, onDone(q), embed:bool} */
@@ -1472,7 +1523,7 @@ function renderProblem(root, prob, opts) {
     let msg;
     if (q >= 1) msg = `<div class="ros">${pick(ROS)}</div>`;
     else if (q > 0) msg = `<div class="ros mid">Riktig til slutt! 👍 Neste gang klarer du den på første forsøk.</div>`;
-    else msg = `<div class="ros lav">Se gjennom løsningen nøye – denne typen kommer tilbake snart. 📌</div>`;
+    else msg = `<div class="ros lav">Helt greit! Les løsningen rolig – denne typen kommer igjen snart, og da kjenner du den. 📌</div>`;
     if (!losningVist) card.querySelector('.losning').innerHTML = `<details><summary>Se hele løsningen</summary><div class="lostekst">${prob.solution}</div></details>`;
     slutt.innerHTML = msg + (opts.onDone ? `<button class="btn pri neste">${opts.nesteTekst || 'Neste oppgave →'}</button>` : '');
     card.querySelectorAll('.knapper .btn').forEach(b => { if (!b.classList.contains('tab')) b.disabled = true; });
@@ -1740,9 +1791,9 @@ function kjorOkt(i) {
     m.querySelector('.tilbake').addEventListener('click', () => go('#/'));
     const c = m.querySelector('.oktinnhold');
     if (s >= okt.steg.length) {
-      S.okter[i] = Date.now(); save();
+      S.okter[i] = Date.now(); save(); setTimeout(konfetti, 150);
       const nx = nesteOkt();
-      c.innerHTML = `<div class="oppg ferdigokt"><div class="stor">🎉</div><h2>Økt ${i + 1} er ferdig!</h2><p>Bra jobba. <b>Ta en pause på 5–10 minutter</b> – gå en tur, drikk vann. Hjernen lagrer det du har lært mens du hviler.</p>${nx >= 0 ? `<button class="btn pri nesteokt">Start neste økt: ${OKTER[nx].navn}</button>` : '<p><b>Du har fullført alle øktene!</b> Bruk «Øv videre» på temaene med lavest mestring, og ta generalprøven en gang til.</p>'}<button class="btn hjem">Til forsiden</button></div>`;
+      c.innerHTML = `<div class="oppg ferdigokt"><div class="stor">🎉</div><h2>Økt ${i + 1} er ferdig!</h2><p class="stolt">Du er ${Math.round((Object.keys(S.okter).length) / OKTER.length * 100)} % gjennom planen. Det er innsatsen din som gjør dette. 💪</p><p><b>Ta en pause på 5–10 minutter</b> – gå en tur, drikk vann. Hjernen lagrer det du har lært mens du hviler.</p>${nx >= 0 ? `<button class="btn pri nesteokt">Start neste økt: ${OKTER[nx].navn}</button>` : '<p><b>Du har fullført alle øktene!</b> Bruk «Øv videre» på temaene med lavest mestring, og ta generalprøven en gang til.</p>'}<button class="btn hjem">Til forsiden</button></div>`;
       const nb = c.querySelector('.nesteokt'); if (nb) nb.addEventListener('click', () => kjorOkt(nx));
       c.querySelector('.hjem').addEventListener('click', () => go('#/'));
       return;
@@ -1783,7 +1834,7 @@ function proveSide(root, onDone) {
       const pst = Math.round(p / mx * 100);
       const svake = Object.entries(perTema).filter(([t, v]) => v[0] / v[1] < 0.7).map(([t]) => TOPICS.find(x => x.id === t).navn);
       const res = el(`<div class="oppg resultat"><h2>Resultat: ${fmt(p, 1)} av ${mx} poeng (${pst} %)</h2><p class="muted">Hver oppgave gir 1 poeng. Delvis riktig gir delpoeng.</p><p>${pst >= 85 ? 'Kjempebra! Du er godt forberedt. 🌟' : pst >= 65 ? 'Godt jobba! Øv litt mer på temaene under. 💪' : 'Dette er nyttig informasjon: nå vet du nøyaktig hva du skal øve på. Du klarer det! 💪'}</p><table class="tbl">${Object.entries(perTema).map(([t, v]) => `<tr><td>${TOPICS.find(x => x.id === t).navn}</td><td>${fmt(v[0], 1)} / ${v[1]}</td></tr>`).join('')}</table>${svake.length ? `<p><b>Øv mer på:</b> ${svake.join(', ')}</p>` : ''}<p class="muted">Bla ned for å se hva som var riktig på hver oppgave.</p>${onDone ? '<button class="btn pri ferdigp">Fullfør økten</button>' : '<button class="btn pri ny">Ta en ny prøve</button>'}</div>`);
-      root.insertBefore(res, root.firstChild); topp();
+      root.insertBefore(res, root.firstChild); topp(); if (pst >= 65) setTimeout(konfetti, 150);
       const fb = res.querySelector('.ferdigp'); if (fb) fb.addEventListener('click', onDone);
       const ny = res.querySelector('.ny'); if (ny) ny.addEventListener('click', () => route());
     });
@@ -1791,7 +1842,7 @@ function proveSide(root, onDone) {
 }
 
 /* ---------- Sider ---------- */
-function mestBar(v) { const p = Math.round(v * 100); return `<div class="mbar"><span style="width:${p}%" class="${p >= 75 ? 'hoy' : p >= 40 ? 'mid' : 'lav'}"></span></div>`; }
+function mestBar(v, lbl) { const p = Math.round(v * 100); return `<div class="mbar"><span style="width:${Math.max(p, 3)}%" class="${p >= 75 ? 'hoy' : p >= 40 ? 'mid' : 'lav'}"></span></div>` + (lbl ? `<span class="mlbl">${p === 0 ? 'Ikke startet' : p < 40 ? 'I gang 🌱' : p < 75 ? 'Godt på vei 🌿' : 'Sitter! 🌳'}</span>` : ''); }
 function forside() {
   const m = main();
   const nx = nesteOkt();
@@ -1799,11 +1850,14 @@ function forside() {
   const totM = TOPICS.reduce((a, t) => a + temaMestring(t), 0) / TOPICS.length;
   const dag = d => OKTER.map((o, i) => o.dag === d ? `<li class="${S.okter[i] ? 'ferdig' : i === nx ? 'naa' : ''}"><button class="oktknapp" data-i="${i}"><span class="ikon">${S.okter[i] ? '✅' : i === nx ? '▶️' : '○'}</span><span class="on">Økt ${i + 1}: ${o.navn}</span><span class="min">~${o.min} min</span></button></li>` : '').join('');
   m.innerHTML = `
-  <section class="hero"><h1>Elektro VG1 – øving til prøven</h1><p>Du har kommet langt allerede ved å starte. Følg øktene i rekkefølge – én om gangen.</p>
-  <div class="heroinfo"><div><b>${ferdige}</b> av ${OKTER.length} økter</div><div>Mestring totalt ${mestBar(totM)}</div></div>
-  ${nx >= 0 ? `<button class="btn pri stor fortsett">▶ ${ferdige ? 'Fortsett' : 'Start'}: Økt ${nx + 1} – ${OKTER[nx].navn}</button>` : '<p><b>Alle økter er fullført! 🎉</b> Øv videre på temaene med lavest mestring.</p>'}</section>
+  <section class="hero"><div class="hilsen">${hilsen()}</div><h1>${ferdige === 0 ? 'Klar for å starte? Du klarer dette.' : ferdige >= OKTER.length ? 'Du har fullført hele planen! 🏆' : `Du er ${Math.round(ferdige / OKTER.length * 100)} % gjennom planen 💪`}</h1>
+  <div class="planbar"><span style="width:${Math.round(ferdige / OKTER.length * 100)}%"></span></div>
+  <div class="statrad"><div class="stat"><b>${ferdige}</b><span>av ${OKTER.length} økter</span></div><div class="stat"><b>${(S.st && S.st.n) || 0}</b><span>oppgaver løst</span></div><div class="stat"><b>${(S.st && S.st.f) || 0}</b><span>rett på første forsøk</span></div><div class="stat"><b>${(S.st && S.st.dager.length) || 0}</b><span>dager øvd</span></div></div>
+  ${nx >= 0 ? `<button class="btn pri stor fortsett">▶ ${ferdige ? 'Fortsett' : 'Start'}: Økt ${nx + 1} – ${OKTER[nx].navn}<span class="btnsub">ca. ${OKTER[nx].min} minutter</span></button>` : '<p><b>Øv videre på temaene med lavest mestring – og ta generalprøven en gang til.</b></p>'}
+  <p class="oppmuntring">💬 ${pick(OPPMUNTRING)}</p>
+  ${S.navn ? '' : '<div class="navnrad"><input class="navninp" placeholder="Fornavnet ditt (valgfritt)" maxlength="20"><button class="btn small navnok">OK</button></div>'}</section>
   <section><h2>Planen</h2><div class="dager"><div><h3>Dag 1 – grunnlaget</h3><ul class="oktliste">${dag(1)}</ul></div><div><h3>Dag 2 – kabler og styring</h3><ul class="oktliste">${dag(2)}</ul></div></div></section>
-  <section><h2>Temaer – øv fritt</h2><div class="temagrid">${TOPICS.map(t => `<a class="tema" href="#/tema/${t.id}"><span class="tikon">${t.ikon}</span><span class="tnavn">${t.navn}</span>${mestBar(temaMestring(t))}</a>`).join('')}</div></section>
+  <section><h2>Temaer – øv fritt</h2><div class="temagrid">${TOPICS.map(t => `<a class="tema" href="#/tema/${t.id}"><span class="tikon">${t.ikon}</span><span class="tnavn">${t.navn}</span>${mestBar(temaMestring(t), 1)}</a>`).join('')}</div></section>
   <section><h2>Verktøy</h2><div class="verktoy">
     <a href="symboler.html" class="vk">✏️<span>Symbolmester (spill)</span></a><a href="#/kort" class="vk">🃏<span>Huskekort</span></a><a href="#/kabel" class="vk">🔌<span>Kabelberegning (hele skjemaet)</span></a><a href="#/sim" class="vk">🎛️<span>Styrestrøm-simulator</span></a><a href="#/tegn" class="vk">✏️<span>Tegneoppgaver</span></a><a href="#/heftet" class="vk">📘<span>Oppgaver fra heftet</span></a><a href="#/formler" class="vk">📄<span>Formler og tabeller</span></a><a href="#/prove" class="vk">📝<span>Generalprøve</span></a></div></section>
   <section class="tipsboks"><h2>Slik får du mest ut av dette</h2><ul>
@@ -1814,9 +1868,11 @@ function forside() {
   <li>🌙 Søvn hjelper hukommelsen. Gjør en kort runde huskekort før du legger deg.</li></ul></section>
   <p class="fot muted">Fremgangen lagres i denne nettleseren. <button class="lnk nullstill">Nullstill fremgang</button></p>`;
   const f = m.querySelector('.fortsett'); if (f) f.addEventListener('click', () => kjorOkt(nx));
+  const nb = m.querySelector('.navnok'); if (nb) nb.addEventListener('click', () => { const v = m.querySelector('.navninp').value.trim(); if (v) { S.navn = v; save(); forside(); } });
   m.querySelectorAll('.oktknapp').forEach(b => b.addEventListener('click', () => kjorOkt(+b.dataset.i)));
   m.querySelector('.nullstill').addEventListener('click', () => { if (confirm('Slette all fremgang?')) { S = { m: {}, kort: {}, okter: {}, besok: 0 }; save(); route(); } });
 }
+function hilsen() { const h = new Date().getHours(); const n = S.navn ? ', ' + esc(S.navn) : ''; return (h < 10 ? 'God morgen' : h < 18 ? 'Hei' : 'God kveld') + n + '! 👋'; }
 function sideHode(tittel) { return `<div class="sidehode"><a href="#/" class="lnk">← Forsiden</a><h1>${tittel}</h1></div>`; }
 function temaSide(id) {
   const t = TOPICS.find(x => x.id === id); if (!t) return forside();
