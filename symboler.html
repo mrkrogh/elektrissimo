@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symbolmester – Elektro VG1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#667085;--pri:#2563eb;--pri2:#1d4ed8;--ok:#15803d;--okbg:#e8f7ee;--err:#b42318;--errbg:#fdeceb;--warnbg:#fff7e0;--line:#e3e7ef;--accent:#f59e0b;--live:#e11d48;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header.top{background:var(--ink);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px}
+header.top a{color:#fff;text-decoration:none;font-weight:700}
+header.top .sp{flex:1}
+header.top .hlink{font-weight:500;font-size:15px;opacity:.9}
+#main{max-width:860px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:1.55rem;line-height:1.25;margin:.2em 0 .4em}
+h2{font-size:1.25rem;margin:1.2em 0 .5em}
+h3{font-size:1.08rem;margin:.9em 0 .4em}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.rod{color:var(--live);font-weight:700}
+section{margin-bottom:18px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:var(--r);padding:20px 18px}
+.hero h1{color:#fff}
+.hero .btn.pri{background:#fff;color:var(--pri2)}
+.heroinfo{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:10px 0 14px;font-size:15px}
+.heroinfo .mbar{width:140px;background:rgba(255,255,255,.3)}
+.btn{font:inherit;font-size:16px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 16px;border-radius:12px;cursor:pointer;min-height:46px;transition:transform .05s,background .15s;touch-action:manipulation}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn.pri:hover{background:var(--pri2)}
+.btn.ghost{background:transparent}
+.btn.stor{width:100%;font-size:17px;font-weight:700;padding:14px 18px;margin-top:10px}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.lnk{background:none;border:none;color:var(--pri);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.oppg{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.08);margin:12px 0}
+.oppg.embed{border:2px solid #dbe5ff}
+.oppg h3{margin-top:0}
+.body svg.krets{width:100%;max-width:560px;height:auto;display:block;margin:6px auto}
+.felt{padding:10px 0;border-top:1px dashed var(--line)}
+.felt:first-child{border-top:none}
+.felt label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.felt .lbl{font-weight:600}
+.inp{display:inline-flex;align-items:center;gap:6px}
+.inp input{font:inherit;font-size:18px;width:9.5em;padding:9px 10px;border:2px solid #cbd3e1;border-radius:10px;background:#fff}
+.inp input:focus{outline:none;border-color:var(--pri)}
+.unit{color:var(--muted);font-weight:600;min-width:1.5em}
+.felt.ok input{border-color:var(--ok);background:var(--okbg)}
+.felt.nei input{border-color:var(--err);background:var(--errbg)}
+.felt.vist input{border-color:var(--accent);background:var(--warnbg)}
+.fb{font-size:15px;margin-top:4px}
+.okmsg{color:var(--ok);font-weight:800;font-size:18px}
+.feilmsg{color:var(--err)}
+.vistmsg{color:#92400e}
+.mcopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mco{font:inherit;font-size:16px;text-align:left;border:2px solid #cbd3e1;background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px;flex:1 1 220px;touch-action:manipulation}
+.mco.valgt{border-color:var(--pri);background:#eef3ff}
+.mco.riktig{border-color:var(--ok);background:var(--okbg)}
+.mco.feil{border-color:var(--err);background:var(--errbg)}
+.mco:disabled{cursor:default}
+.mco.symo{flex:0 1 140px;text-align:center}
+.mco.ord{flex:1 1 260px}
+.mco.ord:disabled{opacity:.35}
+.symopt svg{width:110px;height:auto}
+.rekke{display:flex;flex-direction:column;gap:4px;margin:6px 0;min-height:30px}
+.chip{background:#eef3ff;border-radius:8px;padding:4px 10px;font-size:15px}
+.knapper{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.knapper .sjekk{flex:1 1 180px}
+.hintboks{background:var(--warnbg);border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px;margin-top:8px}
+.lostekst{background:#f1f5ff;padding:10px 12px;border-radius:10px;margin-top:8px}
+details summary{cursor:pointer;color:var(--pri);font-weight:600;padding:6px 0}
+.ros{font-size:20px;font-weight:800;color:var(--ok);margin:10px 0}
+.ros.mid{color:#1d4ed8;font-size:17px}
+.ros.lav{color:#92400e;font-size:16px}
+.slutt .btn{width:100%}
+#flash{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;max-width:92vw;z-index:50;transition:transform .25s;font-size:15px;text-align:center}
+#flash.vis{transform:translateX(-50%) translateY(0)}
+.tbl{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{background:#f0f3fa}
+.tbl.small{font-size:14px}
+.tbl.small td,.tbl.small th{padding:5px 7px;text-align:center}
+.tscroll{overflow-x:auto}
+.laer{background:#fff;border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.laer h2:first-child{margin-top:0}
+.formel{font-size:28px;font-weight:800;text-align:center;background:#eef3ff;border-radius:12px;padding:12px;margin:10px 0;color:#1e3a8a}
+.formel.small{font-size:20px}
+.regel{background:#eefbf3;border-left:5px solid var(--ok);padding:10px 14px;border-radius:10px;margin:10px 0}
+.analogi{background:#f4f0ff;border-left:5px solid #7c3aed;padding:10px 14px;border-radius:10px;margin:10px 0}
+.eks{background:#f6f8fc;border:1px solid var(--line);padding:10px 14px;border-radius:10px;margin:10px 0}
+.feil{background:var(--errbg);border-left:5px solid var(--err);padding:10px 14px;border-radius:10px;margin:10px 0}
+.info{background:#eef3ff;border-left:5px solid var(--pri);padding:10px 14px;border-radius:10px;margin:10px 0}
+.tips{background:var(--warnbg);padding:8px 12px;border-radius:10px}
+.trekant{background:#eef3ff;padding:8px 12px;border-radius:10px}
+.trekant-fig{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.trekant-fig svg{width:170px}
+.tri .big{font-size:30px;font-weight:800;fill:#1e3a8a}
+ol.steg li{margin:4px 0}
+ol.steg.big li{margin:6px 0}
+ul.komp li{margin:5px 0}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.symcell{background:#f6f8fc;border-radius:10px;padding:8px;text-align:center;font-size:13.5px}
+.symcell svg{width:100%;max-width:120px;height:auto}
+.symbig{text-align:center}
+.symbig svg{width:200px;max-width:70%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.figur{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:10px 0}
+.figur svg,.simfig svg,.hovfig svg{display:block;min-width:0;max-width:100%;height:auto;margin:0 auto}
+/* SVG-stiler */
+svg .w,svg .s2{stroke:#1d2433;stroke-width:2;fill:none;stroke-linecap:round}
+svg .s3{stroke:#1d2433;stroke-width:3}
+svg .bg{fill:#fff}
+svg .bgfill{fill:#fff;stroke:none}
+svg .fillc{fill:#1d2433}
+svg rect.w.bg,svg circle.w.bg{fill:#fff}
+svg .t{font-family:system-ui,sans-serif;font-size:14px;fill:#1d2433;stroke:none}
+svg .t.sm{font-size:12px;fill:#475467}
+svg .t.q{fill:#2563eb;font-weight:700}
+svg .t.lbl{font-weight:700;font-size:13px}
+svg .t.tn{font-size:11px;fill:#475467}
+svg .t.hint{fill:#2563eb;font-style:italic}
+svg .sub{font-size:10px}
+svg .dash{stroke:#1d2433;stroke-width:1.5;stroke-dasharray:4 3;fill:none}
+svg .dot{fill:#1d2433}
+svg .pe{stroke:#15803d;stroke-dasharray:6 4}
+svg .live{stroke:var(--live);stroke-width:3}
+svg .blade.cl{stroke-width:3}
+svg .coil{fill:#fff}
+svg .coil.on{fill:#fde047}
+svg .lamp{fill:#fff}
+svg .lamp.on{fill:#fde047}
+svg circle.motor{fill:#fff}
+svg circle.motor.on{fill:#bbf7d0}
+/* Kabel */
+.skjema{background:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:0 1px 3px rgba(16,24,40,.08);margin:12px 0}
+.skjema h4{margin:0 0 6px}
+.skj td.nr{width:42px;text-align:center;color:var(--muted)}
+.skj td{font-size:15px}
+.skj tbody:empty::after{content:"Fylles ut etter hvert som du regner …";color:var(--muted);font-size:14px}
+/* Simulator */
+.sim{background:#fff;border-radius:var(--r);padding:12px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.kvalg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chipbtn{font:inherit;font-size:14px;border:1px solid var(--line);background:#f6f8fc;border-radius:999px;padding:7px 12px;cursor:pointer}
+.chipbtn.valgt{background:var(--ink);color:#fff;border-color:var(--ink)}
+.simfig{overflow-x:auto}
+.simknapper{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.simknapper .btn{flex:1 1 200px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.btn.trykk.nede{background:#fde68a;border-color:var(--accent);transform:scale(.97)}
+.simstatus{font-weight:600;margin:8px 0;line-height:1.8}
+.simstatus .on{color:var(--ok)}.simstatus .off{color:var(--muted)}.simstatus .warn{color:var(--err)}.simstatus .lampe{color:#a16207}
+.hovfig{overflow-x:auto;margin-top:8px}
+/* Forside */
+.dager{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.dager{grid-template-columns:1fr 1fr}}
+.oktliste{list-style:none;padding:0;margin:0}
+.oktknapp{display:flex;width:100%;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;font-size:15.5px;text-align:left;cursor:pointer}
+.oktknapp .on{flex:1}
+.oktknapp .min{color:var(--muted);font-size:13px;white-space:nowrap}
+li.naa .oktknapp{border:2px solid var(--pri);background:#eef3ff;font-weight:700}
+li.ferdig .oktknapp{opacity:.7}
+.temagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.tema{background:#fff;border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.tikon{font-size:24px}.tnavn{font-weight:700;font-size:15px}
+.mbar{height:8px;background:#e5e9f2;border-radius:6px;overflow:hidden;display:inline-block;width:100%;vertical-align:middle}
+.mbar span{display:block;height:100%;border-radius:6px}
+.mbar .lav{background:#f97316}.mbar .mid{background:#eab308}.mbar .hoy{background:#16a34a}
+.verktoy{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vk{background:#fff;border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);font-size:24px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.vk span{font-size:15px;font-weight:600}
+.tipsboks{background:#fff;border-radius:var(--r);padding:12px 16px}
+.tipsboks ul{padding-left:4px;list-style:none}.tipsboks li{margin:6px 0}
+.fot{text-align:center;font-size:14px}
+.sidehode h1{margin-top:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tabb{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.tabb.aktiv{background:var(--ink);color:#fff}
+.framdrift{display:flex;align-items:center;gap:10px;margin:8px 0}
+.fbar{flex:1;height:10px;background:#e5e9f2;border-radius:6px;overflow:hidden}
+.fbar span{display:block;height:100%;background:var(--pri);transition:width .3s}
+.ftxt{font-size:14px;color:var(--muted);white-space:nowrap}
+.okthode{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.prikker{display:flex;gap:6px}
+.prikker span{width:22px;height:6px;border-radius:4px;background:#e5e9f2}
+.prikker span.ferdig{background:var(--ok)}.prikker span.naa{background:var(--pri)}
+.seksjon{margin-top:8px}
+.ferdigokt{text-align:center}.ferdigokt .stor{font-size:54px}
+.ferdigokt .btn{width:100%;margin-top:8px}
+.kortw{margin-top:8px}
+.kteller{color:var(--muted);font-size:14px;text-align:center}
+.kort{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(16,24,40,.12);padding:22px 18px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;margin:8px 0}
+.kfront{font-size:20px;font-weight:700}
+.kbak{font-size:22px;color:#1e3a8a;font-weight:800;border-top:2px dashed var(--line);padding-top:14px}
+.kbak.skjult{display:none}
+.kinstr{text-align:center}
+.kknapper{display:flex;gap:10px}.kknapper .btn{flex:1;font-weight:700}
+.kknapper .nei{background:#fff3ed;border-color:#fdba74}.kknapper .ja{background:var(--okbg);border-color:#86efac}
+.deckvalg{display:flex;flex-wrap:wrap;gap:8px}
+.hliste{display:flex;flex-wrap:wrap;gap:6px}
+.hliste .btn{min-height:40px;padding:7px 12px;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.mboks{background:#fff;border-radius:16px;max-width:820px;width:100%;padding:16px;position:relative}
+.lukk{position:sticky;top:0;float:right;font-size:20px;border:none;background:#f0f3fa;border-radius:50%;width:40px;height:40px;cursor:pointer}
+.timer{position:sticky;top:52px;z-index:10;background:var(--ink);color:#fff;display:inline-block;padding:6px 12px;border-radius:10px;font-weight:700;margin-bottom:6px}
+.provedel{margin-top:6px}.pnr{font-weight:800;color:var(--muted);font-size:14px;margin-top:14px}
+.sjekkl{list-style:none;padding:0}.sjekkl li{margin:6px 0}.sjekkl input{transform:scale(1.3);margin-right:8px}
+.skilt{font-family:"Courier New",monospace;border:3px solid #6b7280;border-radius:10px;background:#e5e7eb;max-width:520px;margin:8px auto;padding:4px}
+.sk-row{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-bottom:1px solid #9ca3af;font-weight:700;font-size:15px}
+.sk-row:last-child{border-bottom:none}
+@media(max-width:480px){body{font-size:16px}.formel{font-size:24px}.inp input{width:8em}h1{font-size:1.35rem}}
+.okthode .lnk{align-self:flex-start}
+.mrad{display:flex;align-items:center;gap:10px;margin:4px 0 8px}.mrad .mbar{max-width:220px}
+/* Symbolmester */
+.ring{display:flex;align-items:baseline;gap:10px;margin:8px 0}
+.ringtall{font-size:34px}.ringtall b{font-size:44px}
+.ringtxt{font-size:16px;opacity:.9}
+.hero .mbar{background:rgba(255,255,255,.3)}
+.gmeny{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.gk{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.gk.naa{border:2px solid var(--pri);background:#eef3ff}
+.gk .gi{font-size:30px}
+.fam{margin:12px 0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;border-top:1px dashed var(--line);padding-top:10px}
+.partxt{grid-column:1/3;margin:0;font-weight:600}
+.tegnkort .kat{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tegnkort .kfront{font-size:26px}
+.tegnkort .rad{color:#c2410c;font-weight:700}
+.sjekk{text-align:left;background:#f6f8fc;border-radius:10px;padding:10px 12px}
+.sjekk ul{list-style:none;padding:0;margin:6px 0 0}.sjekk li{margin:5px 0}
+.lynhode{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:20px;position:sticky;top:52px;z-index:5}
+.lynhode .tid::before{content:"⏱ "}
+.mcopts.lyn .mco{flex:1 1 100%}
+.symcell .merke{display:block;font-size:13px;margin-top:2px}
+.symcell.mest{background:#eaf7ee}
+.ferdigokt .btn{margin-top:8px;width:100%}
+
+</style>
+</head>
+<body>
+<header class="top"><a href="symboler.html">✏️ Symbolmester</a><span class="sp"></span><a class="hlink" href="index.html">Øvingssiden</a></header>
+<main id="main"></main>
+<script>
+/* ===================== KJERNE: data, beregning, oppgavegeneratorer ===================== */
+'use strict';
+
+/* ---------- Hjelpefunksjoner ---------- */
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function r2(x, d) { const f = Math.pow(10, d); return Math.round(x * f) / f; }
+/* Norsk tallformat med passende antall desimaler */
+function fmt(x, d) {
+  if (x === undefined || x === null || !isFinite(x)) return '–';
+  if (d === undefined) {
+    const ax = Math.abs(x);
+    d = ax >= 1000 ? 0 : ax >= 100 ? 1 : ax >= 10 ? 2 : ax >= 1 ? 2 : ax >= 0.1 ? 3 : ax >= 0.01 ? 4 : 5;
+  }
+  let s = r2(x, d).toString();
+  if (s.indexOf('e') >= 0) s = x.toFixed(d);
+  return s.replace('.', ',');
+}
+function parseNum(str) {
+  if (str === undefined || str === null) return NaN;
+  let s = String(str).trim().replace(/\s+/g, '').replace(/−/g, '-');
+  s = s.replace(',', '.');
+  const m = s.match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i);
+  return m ? parseFloat(m[0]) : NaN;
+}
+function close(v, t, tol) {
+  tol = tol || 0.02;
+  if (!isFinite(v)) return false;
+  if (t === 0) return Math.abs(v) < 1e-9;
+  return Math.abs(v - t) <= Math.abs(t) * tol + 1e-12;
+}
+const SQ3 = Math.sqrt(3);
+
+/* ---------- Tabelldata (NEK 400 tabell 52B, PVC/termoplast 70 °C, verifisert mot flere kilder) ---------- */
+const SECTIONS = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50];
+const METODER = ['A1', 'A2', 'B1', 'B2', 'C', 'D1', 'D2'];
+const IZ = {
+  Cu: {
+    A1: [14.5, 19.5, 26, 34, 46, 61, 80, 99, 119],
+    A2: [14, 18.5, 25, 32, 43, 57, 75, 92, 110],
+    B1: [17.5, 24, 32, 41, 57, 76, 101, 125, 151],
+    B2: [16.5, 23, 30, 38, 52, 69, 90, 111, 133],
+    C:  [19.5, 27, 36, 46, 63, 85, 112, 138, 168],
+    D1: [22, 29, 37, 46, 60, 78, 99, 119, 140],
+    D2: [22, 28, 38, 48, 64, 83, 110, 132, 156]
+  },
+  Al: { /* starter på 2,5 mm² (1,5 finnes ikke for Al) */
+    A1: [null, 15, 20, 26, 36, 48, 63, 77, 93],
+    A2: [null, 14.5, 19.5, 25, 33, 44, 58, 71, 86],
+    B1: [null, 18.5, 25, 32, 44, 60, 79, 97, 118],
+    B2: [null, 17.5, 24, 30, 41, 54, 71, 86, 104],
+    C:  [null, 21, 28, 36, 49, 66, 83, 103, 125],
+    D1: [null, 22, 29, 36, 47, 61, 77, 93, 109],
+    D2: [null, null, null, null, null, 63, 82, 98, 117]
+  }
+};
+const METODE_TEKST = {
+  A1: 'Enkeltledere (f.eks. PN) i rør i termisk isolert vegg',
+  A2: 'Flerlederkabel (f.eks. PR) i rør i termisk isolert vegg',
+  B1: 'Enkeltledere i rør på vegg',
+  B2: 'Flerlederkabel i rør på vegg',
+  C: 'Kabel festet direkte på vegg (åpen forlegning)',
+  D1: 'Kabel i rør i jord',
+  D2: 'Kabel direkte i jord'
+};
+const KT = { 10: 1.22, 15: 1.17, 20: 1.12, 25: 1.06, 30: 1.00, 35: 0.94, 40: 0.87, 45: 0.79, 50: 0.71 };
+const KG = { 1: 1.00, 2: 0.80, 3: 0.70, 4: 0.65, 5: 0.60, 6: 0.57, 7: 0.54, 8: 0.52, 9: 0.50 };
+const VERN = [6, 10, 13, 16, 20, 25, 32, 40, 50, 63];
+const RHO = { Cu: 0.0175, Al: 0.028 };
+const RHO_ACCEPT = { Cu: [0.0175, 0.0172, 0.0178], Al: [0.028, 0.0286, 0.029] };
+const SF_GRENSE = 4; /* % – se merknad på siden */
+const MATNAVN = { Cu: 'kobber (Cu)', Al: 'aluminium (Al)' };
+
+function izTab(mat, met, A) { const i = SECTIONS.indexOf(A); return i < 0 ? null : IZ[mat][met][i]; }
+function velgVern(IB) { for (const v of VERN) if (v >= IB - 1e-9) return v; return null; }
+/* Regel for små tverrsnitt i bolig (Cu, PVC): maks vern */
+function maksVernBolig(A, met) {
+  const a12 = (met === 'A1' || met === 'A2');
+  if (A === 1.5) return a12 ? 10 : 13;
+  if (A === 2.5) return 16;
+  if (A === 4) return a12 ? 20 : 25;
+  return Infinity;
+}
+
+/* Kubens kabelberegningsskjema: sjekker ett tverrsnitt */
+function kabelSjekk(sc, A, In) {
+  const iz0 = izTab(sc.mat, sc.metode, A);
+  if (iz0 === null) return null;
+  const kt = KT[sc.temp], kg = KG[sc.nk];
+  const iz = iz0 * kt * kg;
+  const IB = sc.P / sc.U;
+  const smaBolig = sc.bolig && A <= 4;
+  const I2 = sc.k * In;
+  const r = { A, iz0, kt, kg, iz, IB, In, I2, smaBolig };
+  if (smaBolig) {
+    r.krav1Tekst = 'I<sub>B</sub> ≤ I<sub>n</sub>'; r.krav1 = IB <= In + 1e-9;
+    r.krav2Tekst = 'I₂ ≤ I<sub>z</sub>'; r.krav2 = I2 <= iz + 1e-9;
+    r.regel12Gjelder = sc.mat === 'Cu';
+    r.maksVern = maksVernBolig(A, sc.metode);
+    r.regel12 = !r.regel12Gjelder || In <= r.maksVern;
+  } else {
+    r.krav1Tekst = 'I<sub>n</sub> ≤ I<sub>z</sub>'; r.krav1 = In <= iz + 1e-9;
+    r.krav2Tekst = 'I₂ ≤ 1,45 · I<sub>z</sub>'; r.krav2 = I2 <= 1.45 * iz + 1e-9;
+    r.regel12Gjelder = false; r.regel12 = true;
+  }
+  r.ok = r.krav1 && r.krav2 && r.regel12;
+  if (sc.len) {
+    r.RL = RHO[sc.mat] * sc.len * 2 / A;
+    r.dU = IB * r.RL; r.dUIn = In * r.RL;
+    r.dUp = r.dU / sc.U * 100;
+    r.sfOk = r.dUp <= SF_GRENSE + 1e-9;
+  } else { r.sfOk = true; }
+  return r;
+}
+function kabelLos(sc) {
+  const IB = sc.P / sc.U, In = velgVern(IB);
+  let forsteKravOk = null;
+  for (const A of SECTIONS) {
+    const r = kabelSjekk(sc, A, In);
+    if (!r) continue;
+    if (r.ok && forsteKravOk === null) forsteKravOk = r;
+    if (r.ok && r.sfOk) return { IB, In, svar: r, kravA: forsteKravOk };
+  }
+  return { IB, In, svar: null, kravA: forsteKravOk };
+}
+
+/* ---------- Motor ---------- */
+function synkronTurtall(n) { const list = [3000, 1500, 1000, 750]; for (const ns of list) if (n < ns && n > ns * 0.85) return ns; return null; }
+
+/* ---------- Problem-bygger ---------- */
+/* felt: {key,label,unit,ans,accept:[..],tol,traps:[{v,msg}],type:'num'|'mc'|'order',options,correct} */
+function num(label, ans, unit, extra) { return Object.assign({ type: 'num', label, ans, unit: unit || '' }, extra || {}); }
+function mc(label, options, correct, extra) { return Object.assign({ type: 'mc', label, options, correct }, extra || {}); }
+function mcShuffle(label, correctText, wrongs, extra) {
+  const opts = shuffle([correctText].concat(wrongs));
+  return mc(label, opts, opts.indexOf(correctText), extra);
+}
+
+/* ---------- SVG-kretser ---------- */
+function svgWrap(w, h, inner) { inner = inner.replace(/>([^<]*)</g, (m, t) => '>' + t.replace(/([A-Za-z])_([A-Za-z0-9]+)/g, '$1<tspan class="sub" dy="4">$2</tspan><tspan dy="-4"> </tspan>') + '<'); return `<svg class="krets" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`; }
+function batteriV(x, y, lbl) { /* vertikalt batteri (spenningskilde) på x, sentrert y */
+  return `<line x1="${x - 14}" y1="${y - 5}" x2="${x + 14}" y2="${y - 5}" class="s3"/><line x1="${x - 8}" y1="${y + 5}" x2="${x + 8}" y2="${y + 5}" class="s3"/>` +
+    `<text x="${x + 20}" y="${y + 5}" class="t">${lbl}</text>`;
+}
+function acKilde(x, y, lbl) {
+  return `<circle cx="${x}" cy="${y}" r="15" class="s2 bg"/><path d="M${x - 9} ${y} q4.5 -9 9 0 t9 0" class="s2" fill="none"/><text x="${x + 20}" y="${y + 5}" class="t">${lbl}</text>`;
+}
+function motstandH(x, y, top, bot) { /* horisontal motstand sentrert x */
+  return `<rect x="${x - 22}" y="${y - 8}" width="44" height="16" class="s2 bg"/>` +
+    (top ? `<text x="${x}" y="${y - 14}" text-anchor="middle" class="t">${top}</text>` : '') +
+    (bot ? `<text x="${x}" y="${y + 26}" text-anchor="middle" class="t sm">${bot}</text>` : '');
+}
+function motstandV(x, y, right, left) {
+  return `<rect x="${x - 8}" y="${y - 22}" width="16" height="44" class="s2 bg"/>` +
+    (right ? `<text x="${x + 14}" y="${y + 5}" class="t">${right}</text>` : '') +
+    (left ? `<text x="${x - 14}" y="${y + 5}" text-anchor="end" class="t sm">${left}</text>` : '');
+}
+function pil(x1, y1, x2, y2) { return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="s2" marker-end="url(#pil)"/>`; }
+const DEFS = `<defs><marker id="pil" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="fillc"/></marker></defs>`;
+
+function svgSerie(Ulbl, Ilbl, rs) {
+  const n = rs.length, w = 90 + n * 120, h = 180, top = 50, bot = 150;
+  let s = DEFS + `<path d="M40 ${top} H${w - 30} V${bot} H40 Z" class="s2" fill="none"/>`;
+  s += `<rect x="25" y="${(top + bot) / 2 - 14}" width="30" height="28" class="bgfill"/>` + batteriV(40, (top + bot) / 2, Ulbl);
+  if (Ilbl) s += `<text x="70" y="${top - 12}" class="t">${Ilbl}</text>` + pil(70, top, 95, top);
+  rs.forEach((r, i) => { const x = 120 + i * 120; s += `<rect x="${x - 24}" y="${top - 2}" width="48" height="4" class="bgfill"/>` + motstandH(x, top, r.lbl, r.u); });
+  return svgWrap(w, h, s);
+}
+function svgParallell(Ulbl, Ilbl, rs, ac) {
+  const n = rs.length, w = 130 + n * 120, top = 40, bot = 170, h = 200;
+  let s = DEFS + `<path d="M60 ${top} H${90 + n * 120 - 30 + 10}" class="s2"/><path d="M60 ${bot} H${90 + n * 120 - 20}" class="s2"/>`;
+  s += `<line x1="60" y1="${top}" x2="60" y2="${bot}" class="s2"/>`;
+  s += `<rect x="40" y="${(top + bot) / 2 - 18}" width="40" height="36" class="bgfill"/>` + (ac ? acKilde(60, (top + bot) / 2, Ulbl) : batteriV(60, (top + bot) / 2, Ulbl));
+  if (Ilbl) s += `<text x="72" y="${top - 10}" class="t">${Ilbl}</text>` + pil(75, top, 100, top);
+  rs.forEach((r, i) => {
+    const x = 150 + i * 120;
+    s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${bot}" class="s2"/>` + motstandV(x, (top + bot) / 2, r.lbl, '');
+    if (r.i) s += `<text x="${x + 10}" y="${top + 22}" class="t sm">${r.i}</text>`;
+  });
+  return svgWrap(w, h, s);
+}
+function svgKurs(o) { /* spenningsfall-krets: sikring, amperemeter, kabel, last */
+  const w = 560, h = 200;
+  let s = DEFS;
+  s += `<path d="M60 60 H500 V140 H60" class="s2" fill="none"/>`;
+  s += `<rect x="40" y="70" width="40" height="60" rx="6" class="s2 bg"/><text x="60" y="105" text-anchor="middle" class="t sm">Vern</text>`;
+  s += `<circle cx="160" cy="60" r="16" class="s2 bg"/><text x="160" y="65" text-anchor="middle" class="t">A</text><text x="160" y="32" text-anchor="middle" class="t">${o.I}</text>`;
+  s += `<rect x="488" y="78" width="24" height="44" class="s2 bg"/><text x="500" y="105" text-anchor="middle" class="t">R</text>`;
+  s += `<text x="300" y="100" text-anchor="middle" class="t sm">${o.kabel}</text>`;
+  s += `<text x="300" y="52" text-anchor="middle" class="t sm">→ I_B</text><text x="300" y="158" text-anchor="middle" class="t sm">← I_B</text>`;
+  s += `<text x="20" y="185" class="t ${o.u1q ? 'q' : ''}">U1 = ${o.U1}</text><text x="540" y="185" text-anchor="end" class="t ${o.u2q ? 'q' : ''}">U2 = ${o.U2}</text>`;
+  s += `<text x="20" y="22" class="t sm">ved vernet</text><text x="540" y="22" text-anchor="end" class="t sm">over lasten</text>`;
+  return svgWrap(w, h, s);
+}
+
+/* ---------- Ledningsdiagram (styrestrøm) ---------- */
+/* items: {t:'no'|'nc', ref, lbl, n:[a,b], act:'push'|'therm'|'mush'|''}, {t:'coil',ref,lbl}, {t:'lamp',lbl,txt,ref?}, {t:'par',br:[[...],[...]]} */
+const LH = { no: 66, nc: 66, coil: 58, lamp: 58 };
+const BW = 112;
+function lmH(items) { let h = 0; for (const it of items) h += it.t === 'par' ? Math.max(...it.br.map(lmH)) + 24 : LH[it.t]; return h; }
+function lmW(items) { let w = BW; for (const it of items) if (it.t === 'par') { const s = it.br.reduce((a, b) => a + lmW(b), 0); if (s > w) w = s; } return w; }
+function contactClosed(it, st) {
+  const act = st ? !!st.active(it.ref) : false;
+  return it.t === 'no' ? act : !act;
+}
+/* går gjennom og tegner; returnerer {svg, liveOut} */
+function lmDraw(items, x, y, live, st, out) {
+  let svg = '';
+  for (const it of items) {
+    if (it.t === 'par') {
+      const h = Math.max(...it.br.map(lmH)) + 24;
+      const ws = it.br.map(lmW);
+      let xs = [], acc = x; for (const w of ws) { xs.push(acc); acc += w; }
+      const lc = live ? ' live' : '';
+      svg += `<line x1="${x}" y1="${y}" x2="${xs[xs.length - 1]}" y2="${y}" class="w${lc}"/>`;
+      let anyOut = false;
+      it.br.forEach((b, i) => {
+        svg += `<line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="${y + 12}" class="w${lc}"/>`;
+        const r = lmDraw(b, xs[i], y + 12, live, st, out);
+        svg += r.svg;
+        const bh = lmH(b);
+        svg += `<line x1="${xs[i]}" y1="${y + 12 + bh}" x2="${xs[i]}" y2="${y + h}" class="w${r.liveOut ? ' live' : ''}"/>`;
+        if (r.liveOut) anyOut = true;
+      });
+      svg += `<line x1="${x}" y1="${y + h}" x2="${xs[xs.length - 1]}" y2="${y + h}" class="w${anyOut ? ' live' : ''}"/>`;
+      live = anyOut; y += h; continue;
+    }
+    const h = LH[it.t];
+    const lc = live ? ' live' : '';
+    if (it.t === 'no' || it.t === 'nc') {
+      const closed = contactClosed(it, st);
+      svg += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 18}" class="w${lc}"/>`;
+      const liveAfter = live && closed;
+      svg += `<line x1="${x}" y1="${y + 48}" x2="${x}" y2="${y + h}" class="w${liveAfter ? ' live' : ''}"/>`;
+      if (it.t === 'nc') svg += `<line x1="${x}" y1="${y + 18}" x2="${x + 13}" y2="${y + 18}" class="w${lc}"/>`;
+      /* kniv */
+      let bx;
+      if (it.t === 'no') bx = closed ? x : x - 13; else bx = closed ? x + 14 : x + 3;
+      const by = (it.t === 'nc' && !closed) ? y + 12 : y + 16;
+      svg += `<line x1="${x}" y1="${y + 48}" x2="${bx}" y2="${by}" class="w blade${liveAfter ? ' live' : ''}${st ? (closed ? ' cl' : ' op') : ''}"/>`;
+      /* betjening */
+      const mx = (x + bx) / 2, my = (y + 48 + by) / 2;
+      if (it.act === 'push') svg += `<line x1="${mx}" y1="${my}" x2="${x - 30}" y2="${my}" class="dash"/><path d="M${x - 30} ${my - 8} H${x - 36} V${my + 8} H${x - 30}" class="w" fill="none"/><line x1="${x - 36}" y1="${my}" x2="${x - 30}" y2="${my}" class="w"/>`;
+      else if (it.act === 'mush') svg += `<line x1="${mx}" y1="${my}" x2="${x - 30}" y2="${my}" class="dash"/><path d="M${x - 30} ${my - 10} A10 10 0 0 0 ${x - 30} ${my + 10}" class="w" fill="none"/><line x1="${x - 30}" y1="${my - 10}" x2="${x - 30}" y2="${my + 10}" class="w"/>`;
+      else if (it.act === 'therm') svg += `<line x1="${mx}" y1="${my}" x2="${x - 26}" y2="${my}" class="dash"/><path d="M${x - 26} ${my + 4} h-5 v-8 h-6 v8 h-5" class="w" fill="none"/>`;
+      const lx = (it.act ? x - 44 : x - 18);
+      svg += `<text x="${lx}" y="${y + 37}" text-anchor="end" class="t lbl">${it.lbl}</text>`;
+      if (it.n) svg += `<text x="${x + 18}" y="${y + 14}" class="t tn">${it.n[0]}</text><text x="${x + 18}" y="${y + 60}" class="t tn">${it.n[1]}</text>`;
+      if (it.hint) svg += `<text x="${x + 18}" y="${y + 37}" class="t tn hint">${it.hint}</text>`;
+      live = liveAfter;
+    } else if (it.t === 'coil') {
+      const on = live;
+      if (out && it.ref) out[it.ref] = on;
+      svg += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 16}" class="w${lc}"/><rect x="${x - 17}" y="${y + 16}" width="34" height="24" class="w coil${on ? ' on' : ''}"/><line x1="${x}" y1="${y + 40}" x2="${x}" y2="${y + h}" class="w"/>`;
+      svg += `<text x="${x - 24}" y="${y + 33}" text-anchor="end" class="t lbl">${it.lbl}</text><text x="${x + 20}" y="${y + 13}" class="t tn">A1</text><text x="${x + 20}" y="${y + 54}" class="t tn">A2</text>`;
+      live = false;
+    } else if (it.t === 'lamp') {
+      const on = live;
+      if (out && it.ref) out[it.ref] = on;
+      svg += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 17}" class="w${lc}"/><circle cx="${x}" cy="${y + 29}" r="12" class="w lamp${on ? ' on' : ''}"/><path d="M${x - 8.5} ${y + 20.5} l17 17 M${x + 8.5} ${y + 20.5} l-17 17" class="w"/><line x1="${x}" y1="${y + 41}" x2="${x}" y2="${y + h}" class="w"/>`;
+      svg += `<text x="${x - 18}" y="${y + 33}" text-anchor="end" class="t lbl">${it.lbl}</text>`;
+      if (it.txt) svg += `<text x="${x + 17}" y="${y + 33}" class="t tn">${it.txt}</text>`;
+      live = false;
+    }
+    y += h;
+  }
+  return { svg, liveOut: live };
+}
+/* rungs: [{items, x?}] -> svg. st: {active(ref)} */
+function ladderSvg(rungs, st, out, opts) {
+  opts = opts || {};
+  const top = 36, x0 = 74;
+  let x = x0; const xs = [];
+  for (const r of rungs) { xs.push(x); x += lmW(r.items) + 16; }
+  const maxH = Math.max(...rungs.map(r => lmH(r.items)));
+  const bot = top + 14 + maxH + 14;
+  const w = x + 10, h = bot + 22;
+  let svg = `<line x1="20" y1="${top}" x2="${w - 10}" y2="${top}" class="w${st ? ' live' : ''}"/><line x1="20" y1="${bot}" x2="${w - 10}" y2="${bot}" class="w"/>`;
+  svg += `<text x="6" y="${top - 10}" class="t sm">${opts.topLbl || 'L1 (fra styrestrømsvern -F3)'}</text><text x="6" y="${bot + 18}" class="t sm">${opts.botLbl || 'L2 (fra -F3)'}</text>`;
+  rungs.forEach((r, i) => {
+    svg += `<line x1="${xs[i]}" y1="${top}" x2="${xs[i]}" y2="${top + 14}" class="w${st ? ' live' : ''}"/>`;
+    const d = lmDraw(r.items, xs[i], top + 14, !!st, st, out);
+    svg += d.svg;
+    const hh = lmH(r.items);
+    svg += `<line x1="${xs[i]}" y1="${top + 14 + hh}" x2="${xs[i]}" y2="${bot}" class="w"/>`;
+    svg += `<circle cx="${xs[i]}" cy="${top}" r="3" class="dot"/><circle cx="${xs[i]}" cy="${bot}" r="3" class="dot"/>`;
+  });
+  return `<svg class="ladder" viewBox="0 0 ${w} ${h}" style="min-width:${Math.min(w, 600)}px" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+}
+/* evaluer spoler til stabil tilstand */
+function ladderEval(rungs, st) {
+  for (let i = 0; i < 6; i++) {
+    const out = {};
+    ladderSvg(rungs, st, out);
+    let changed = false;
+    for (const k in out) if (!!st.coils[k] !== out[k]) { st.coils[k] = out[k]; changed = true; }
+    if (!changed) return out;
+  }
+  return {};
+}
+
+/* Standardkretser (fasit) */
+const C = {
+  F2nc: { t: 'nc', ref: 'F2', lbl: '-F2', n: ['95', '96'], act: 'therm' },
+  F2no: { t: 'no', ref: 'F2', lbl: '-F2', n: ['97', '98'], act: 'therm' },
+  S1: { t: 'nc', ref: 'S1', lbl: '-S1', n: ['11', '12'], act: 'push', hint: 'stopp' },
+  S2: { t: 'no', ref: 'S2', lbl: '-S2', n: ['13', '14'], act: 'push', hint: 'start' },
+  Q1h: { t: 'no', ref: 'Q1', lbl: '-Q1', n: ['13', '14'], act: '' },
+  Q1coil: { t: 'coil', ref: 'Q1', lbl: '-Q1' },
+};
+const KRETS = {
+  oppg1: [{ items: [C.F2nc, C.S1, C.S2, C.Q1coil] }],
+  hold: [{ items: [C.F2nc, C.S1, { t: 'par', br: [[C.S2], [C.Q1h]] }, C.Q1coil] }],
+  oppg2: [{ items: [C.F2nc, C.S1, { t: 'nc', ref: 'S3', lbl: '-S3', n: ['11', '12'], act: 'push', hint: 'stopp 2' }, { t: 'par', br: [[C.S2], [{ t: 'no', ref: 'S4', lbl: '-S4', n: ['13', '14'], act: 'push', hint: 'start 2' }], [C.Q1h]] }, C.Q1coil] }],
+  oppg3: [
+    { items: [C.F2nc, { t: 'par', br: [
+      [C.S1, { t: 'par', br: [[C.S2], [C.Q1h]] }, C.Q1coil],
+      [{ t: 'nc', ref: 'Q1', lbl: '-Q1', n: ['21', '22'], act: '' }, { t: 'lamp', ref: 'H1', lbl: '-H1', txt: 'Klar' }],
+      [{ t: 'no', ref: 'Q1', lbl: '-Q1', n: ['23', '24'], act: '' }, { t: 'lamp', ref: 'H2', lbl: '-H2', txt: 'Drift' }]
+    ] }] },
+    { items: [C.F2no, { t: 'lamp', ref: 'H3', lbl: '-H3', txt: 'Utløst' }] }
+  ],
+  oppg5: [
+    { items: [{ t: 'nc', ref: 'F2', lbl: '-F2', n: ['95', '96'], act: 'therm' }, { t: 'nc', ref: 'S1', lbl: '-S1', n: ['11', '12'], act: 'push', hint: 'stopp M1' }, { t: 'par', br: [[{ t: 'no', ref: 'S2', lbl: '-S2', n: ['13', '14'], act: 'push', hint: 'start M1' }], [C.Q1h]] }, { t: 'coil', ref: 'Q1', lbl: '-Q1' }] },
+    { items: [{ t: 'nc', ref: 'F4', lbl: '-F4', n: ['95', '96'], act: 'therm' }, { t: 'nc', ref: 'S3', lbl: '-S3', n: ['11', '12'], act: 'push', hint: 'stopp M2' }, { t: 'no', ref: 'Q1', lbl: '-Q1', n: ['23', '24'], act: '', hint: 'M1 går' }, { t: 'par', br: [[{ t: 'no', ref: 'S4', lbl: '-S4', n: ['13', '14'], act: 'push', hint: 'start M2' }], [{ t: 'no', ref: 'Q2', lbl: '-Q2', n: ['13', '14'], act: '' }]] }, { t: 'coil', ref: 'Q2', lbl: '-Q2' }] }
+  ]
+};
+function hovedSvg(nMot) {
+  nMot = nMot || 1;
+  const blockW = 190, w = 60 + nMot * blockW + 120, h = 430;
+  let s = '';
+  const ys = { top: 30 };
+  ['L1', 'L2', 'L3', 'PE'].forEach((l, i) => { const y = 24 + i * 14; s += `<line x1="40" y1="${y}" x2="${w - 10}" y2="${y}" class="w${l === 'PE' ? ' pe' : ''}"/><text x="8" y="${y + 4}" class="t sm">${l}</text>`; });
+  for (let m = 0; m < nMot; m++) {
+    const bx = 90 + m * blockW, mn = m + 1;
+    const F1 = m === 0 ? '-F1' : '-F3', Q = '-Q' + mn, FM = m === 0 ? '-F2' : '-F4', M = '-M' + mn;
+    const xs = [bx, bx + 36, bx + 72];
+    xs.forEach((x, i) => {
+      const ly = 24 + i * 14;
+      s += `<circle cx="${x}" cy="${ly}" r="3" class="dot"/><line x1="${x}" y1="${ly}" x2="${x}" y2="90" class="w"/>`;
+      /* vern */
+      s += `<line x1="${x}" y1="118" x2="${x - 10}" y2="92" class="w"/><line x1="${x}" y1="118" x2="${x}" y2="140" class="w"/>`;
+      /* kontaktor */
+      s += `<line x1="${x}" y1="140" x2="${x}" y2="160" class="w"/><line x1="${x}" y1="188" x2="${x - 10}" y2="162" class="w"/><line x1="${x}" y1="188" x2="${x}" y2="215" class="w"/>`;
+      /* motorvern termisk */
+      s += `<path d="M${x} 215 v8 h-7 v12 h7 v8" class="w" fill="none"/><line x1="${x}" y1="243" x2="${x}" y2="${300 + (i === 1 ? 0 : 6)}" class="w"/>`;
+      s += `<text x="${x + 4}" y="88" class="t tn">${2 * i + 1}</text><text x="${x + 4}" y="134" class="t tn">${2 * i + 2}</text><text x="${x + 4}" y="158" class="t tn">${2 * i + 1}</text><text x="${x + 4}" y="204" class="t tn">${2 * i + 2}</text>`;
+    });
+    s += `<line x1="${xs[0] - 6}" y1="105" x2="${xs[2] - 4}" y2="105" class="dash"/><path d="M${xs[0] - 28} 110 h6 v-10 h8 v10" class="w" fill="none"/><text x="${xs[0] - 32}" y="96" text-anchor="end" class="t lbl">${F1}</text>`;
+    s += `<line x1="${xs[0] - 6}" y1="175" x2="${xs[2] - 4}" y2="175" class="dash"/><rect x="${xs[0] - 44}" y="165" width="22" height="20" class="w" fill="none"/><text x="${xs[0] - 48}" y="180" text-anchor="end" class="t lbl">${Q}</text>`;
+    s += `<rect x="${xs[0] - 12}" y="212" width="${xs[2] - xs[0] + 24}" height="34" class="dash" fill="none"/><text x="${xs[0] - 18}" y="234" text-anchor="end" class="t lbl">${FM}</text>`;
+    const mx = xs[1], my = 350;
+    s += `<line x1="${xs[0]}" y1="306" x2="${mx - 18}" y2="${my - 18}" class="w"/><line x1="${xs[1]}" y1="300" x2="${mx}" y2="${my - 26}" class="w"/><line x1="${xs[2]}" y1="306" x2="${mx + 18}" y2="${my - 18}" class="w"/>`;
+    s += `<circle cx="${mx}" cy="${my}" r="26" class="w motor"/><text x="${mx}" y="${my - 2}" text-anchor="middle" class="t">M${mn}</text><text x="${mx}" y="${my + 14}" text-anchor="middle" class="t sm">3~</text>`;
+    s += `<text x="${mx}" y="${my + 46}" text-anchor="middle" class="t sm">${M}</text>`;
+    s += `<path d="M${mx + 26} ${my} H${xs[2] + 50} V66" class="w pe" fill="none"/><circle cx="${xs[2] + 50}" cy="66" r="3" class="dot"/>`;
+  }
+  s += `<g class="leg"><text x="${w - 116}" y="120" class="t sm">Hovedstrømsvern</text><text x="${w - 116}" y="180" class="t sm">Kontaktor</text><text x="${w - 116}" y="234" class="t sm">Motorvern</text><text x="${w - 116}" y="354" class="t sm">Motor</text></g>`;
+  return `<svg class="ladder" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---------- Symboler ---------- */
+const SYM = {};
+function symSvg(inner, w, h) { return `<svg class="sym" viewBox="0 0 ${w || 120} ${h || 80}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+/* Installasjonssymboler (enlinje) */
+SYM.automatsikring = { navn: 'Automatsikring', svg: symSvg(`<line x1="10" y1="45" x2="110" y2="45" class="w"/><rect x="38" y="36" width="44" height="18" class="w bg"/><path d="M54 46 L72 20 l-6 -6" class="w" fill="none"/>`) };
+SYM.koblingsboks = { navn: 'Koblingsboks', svg: symSvg(`<line x1="15" y1="35" x2="48" y2="35" class="w"/><circle cx="60" cy="35" r="12" class="w bg"/><line x1="72" y1="35" x2="105" y2="35" class="w"/><line x1="60" y1="47" x2="60" y2="70" class="w"/>`) };
+SYM.lampepunkt = { navn: 'Lampepunkt', svg: symSvg(`<line x1="15" y1="40" x2="105" y2="40" class="w"/><path d="M45 22 L75 58 M75 22 L45 58" class="w"/>`) };
+SYM.stikk = { navn: 'Stikkontakt med jord', svg: symSvg(`<line x1="20" y1="40" x2="56" y2="40" class="w"/><path d="M80 18 A22 22 0 0 0 80 62" class="w" fill="none"/><line x1="56" y1="22" x2="56" y2="58" class="w"/>`) };
+SYM.dobbelstikk = { navn: 'Dobbel stikkontakt med jord', svg: symSvg(`<line x1="20" y1="44" x2="56" y2="44" class="w"/><path d="M80 22 A22 22 0 0 0 80 66" class="w" fill="none"/><line x1="56" y1="26" x2="56" y2="62" class="w"/><text x="66" y="16" class="t">2</text>`) };
+function bryterSym(ticksA, ticksB, dobbel) {
+  let s = `<circle cx="45" cy="52" r="11" class="w bg"/>`;
+  const arm = (x1, y1, x2, y2, n, dir) => {
+    let t = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="w"/>`;
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    for (let i = 0; i < n; i++) { const px = x2 - ux * (2 + i * 7), py = y2 - uy * (2 + i * 7); t += `<line x1="${px}" y1="${py}" x2="${px + uy * 10 * dir}" y2="${py - ux * 10 * dir}" class="w"/>`; }
+    return t;
+  };
+  if (dobbel) { s += arm(51, 43, 78, 16, ticksA, 1) + arm(39, 43, 14, 16, ticksB, -1); }
+  else { s += arm(53, 44, 82, 15, ticksA, 1); if (ticksB) s += arm(37, 60, 12, 78, ticksB, 1); }
+  return symSvg(s, 100, 85);
+}
+SYM.enpolt = { navn: 'Enpolt bryter', svg: bryterSym(1, 0) };
+SYM.topolt = { navn: 'Topolt bryter', svg: bryterSym(2, 0) };
+SYM.veksel = { navn: 'Vekselvender (endevender)', svg: bryterSym(1, 1) };
+SYM.krone = { navn: 'Serievender (kronevender)', svg: bryterSym(1, 1, true) };
+SYM.tooggen = { navn: '2+1 bryter', svg: bryterSym(2, 1, true) };
+/* Styrestrøm/flerlinje */
+SYM.no = { navn: 'Sluttekontakt (NO – normalt åpen)', svg: symSvg(`<line x1="60" y1="5" x2="60" y2="25" class="w"/><line x1="60" y1="55" x2="60" y2="75" class="w"/><line x1="60" y1="55" x2="47" y2="23" class="w"/>`) };
+SYM.nc = { navn: 'Brytekontakt (NC – normalt lukket)', svg: symSvg(`<line x1="60" y1="5" x2="60" y2="25" class="w"/><line x1="60" y1="25" x2="74" y2="25" class="w"/><line x1="60" y1="55" x2="60" y2="75" class="w"/><line x1="60" y1="55" x2="75" y2="20" class="w"/>`) };
+SYM.impNO = { navn: 'Impulsbryter / trykknapp NO (start)', svg: symSvg(`<line x1="70" y1="5" x2="70" y2="25" class="w"/><line x1="70" y1="55" x2="70" y2="75" class="w"/><line x1="70" y1="55" x2="57" y2="23" class="w"/><line x1="63" y1="39" x2="36" y2="39" class="dash"/><path d="M36 31 H30 V47 H36 M30 39 H36" class="w" fill="none"/>`) };
+SYM.impNC = { navn: 'Impulsbryter / trykknapp NC (stopp)', svg: symSvg(`<line x1="70" y1="5" x2="70" y2="25" class="w"/><line x1="70" y1="25" x2="84" y2="25" class="w"/><line x1="70" y1="55" x2="70" y2="75" class="w"/><line x1="70" y1="55" x2="85" y2="20" class="w"/><line x1="77" y1="37" x2="40" y2="37" class="dash"/><path d="M40 29 H34 V45 H40 M34 37 H40" class="w" fill="none"/>`) };
+SYM.nodstopp = { navn: 'Nødstoppbryter', svg: symSvg(`<line x1="70" y1="5" x2="70" y2="25" class="w"/><line x1="70" y1="25" x2="84" y2="25" class="w"/><line x1="70" y1="55" x2="70" y2="75" class="w"/><line x1="70" y1="55" x2="85" y2="20" class="w"/><line x1="77" y1="37" x2="40" y2="37" class="dash"/><path d="M40 25 A12 12 0 0 0 40 49 Z" class="w" fill="none"/>`) };
+SYM.spole = { navn: 'Kontaktorspole (A1–A2)', svg: symSvg(`<line x1="60" y1="5" x2="60" y2="26" class="w"/><rect x="42" y="26" width="36" height="26" class="w bg"/><line x1="60" y1="52" x2="60" y2="75" class="w"/><text x="66" y="20" class="t tn">A1</text><text x="66" y="68" class="t tn">A2</text>`) };
+SYM.kontaktor = { navn: 'Kontaktor (spole + 3 hovedkontakter)', svg: symSvg(`<rect x="8" y="30" width="20" height="18" class="w bg"/><line x1="28" y1="39" x2="100" y2="39" class="dash"/>${[50, 75, 100].map(x => `<line x1="${x}" y1="5" x2="${x}" y2="22" class="w"/><line x1="${x}" y1="56" x2="${x - 10}" y2="24" class="w"/><line x1="${x}" y1="56" x2="${x}" y2="75" class="w"/>`).join('')}`, 115, 80) };
+SYM.motorvern = { navn: 'Motorvern (termisk / bimetall)', svg: symSvg(`<rect x="22" y="24" width="86" height="32" class="dash" fill="none"/>${[40, 65, 90].map(x => `<path d="M${x} 5 v20 h-7 v14 h7 v36" class="w" fill="none"/>`).join('')}`, 120, 80) };
+SYM.motor = { navn: 'Motor (3-fase)', svg: symSvg(`<circle cx="60" cy="40" r="26" class="w bg"/><text x="60" y="38" text-anchor="middle" class="t">M</text><text x="60" y="54" text-anchor="middle" class="t sm">3~</text>`) };
+SYM.signallampe = { navn: 'Signallampe', svg: symSvg(`<line x1="60" y1="5" x2="60" y2="26" class="w"/><circle cx="60" cy="40" r="14" class="w bg"/><path d="M50 30 L70 50 M70 30 L50 50" class="w"/><line x1="60" y1="54" x2="60" y2="75" class="w"/>`) };
+SYM.automatFler = { navn: 'Automatsikring, 2-polet (flerlinje)', svg: symSvg(`<line x1="62" y1="4" x2="62" y2="18" class="w"/><line x1="92" y1="4" x2="92" y2="18" class="w"/><line x1="62" y1="52" x2="52" y2="20" class="w"/><line x1="92" y1="52" x2="82" y2="20" class="w"/><line x1="62" y1="52" x2="62" y2="76" class="w"/><line x1="92" y1="52" x2="92" y2="76" class="w"/><line x1="58" y1="36" x2="88" y2="36" class="dash"/><path d="M28 40 h8 v-10 h8 v10 h8 M28 46 q12 -8 24 0" class="w" fill="none"/>`) };
+const SYM_INST = ['automatsikring', 'koblingsboks', 'lampepunkt', 'stikk', 'dobbelstikk', 'enpolt', 'topolt', 'veksel', 'krone', 'tooggen'];
+const SYM_STYR = ['no', 'nc', 'impNO', 'impNC', 'nodstopp', 'spole', 'kontaktor', 'motorvern', 'motor', 'signallampe', 'automatFler'];
+
+/* =========================== OPPGAVEGENERATORER =========================== */
+const GEN = {};
+const R_VALG = [5, 10, 12, 15, 20, 22, 27, 33, 40, 47, 50, 68, 100, 120, 150, 220, 330, 470, 560];
+
+/* ---- Enheter og prefikser ---- */
+GEN['enhet-mc'] = function () {
+  const st = pick([['resistans', 'ohm', 'Ω'], ['strøm', 'ampere', 'A'], ['spenning', 'volt', 'V'], ['effekt', 'watt', 'W']]);
+  const navn = ['ohm', 'ampere', 'volt', 'watt'], sym = ['Ω', 'A', 'V', 'W'];
+  const spSym = Math.random() < 0.5;
+  const f = spSym ? mc(`Hvilken forkortelse (symbol) har enheten for <b>${st[0]}</b>?`, sym, sym.indexOf(st[2])) : mc(`Hvilken enhet måler vi <b>${st[0]}</b> i?`, navn, navn.indexOf(st[1]));
+  f.explain = `${st[0][0].toUpperCase() + st[0].slice(1)} måles i <b>${st[1]}</b> (${st[2]}).`;
+  return { title: 'Enheter', body: '', fields: [f], hints: ['Huskeregel: U i volt (V), I i ampere (A), R i ohm (Ω), P i watt (W).'], solution: f.explain };
+};
+GEN['storrelse-mc'] = function () {
+  const st = pick([['U', 'spenning'], ['I', 'strøm'], ['R', 'resistans'], ['P', 'effekt']]);
+  const opts = ['spenning', 'strøm', 'resistans', 'effekt'];
+  const f = mc(`Hva står bokstaven <b>${st[0]}</b> for i formlene?`, opts, opts.indexOf(st[1]));
+  return { title: 'Bokstaver i formler', body: '', fields: [f], hints: ['U = spenning, I = strøm, R = resistans, P = effekt.'], solution: `<b>${st[0]}</b> = ${st[1]}.` };
+};
+GEN['prefiks-mc'] = function () {
+  const p = pick([['k (kilo)', '1 000', ['0,001', '1 000 000', '100']], ['m (milli)', '0,001', ['1 000', '0,000 001', '0,01']], ['M (mega)', '1 000 000', ['1 000', '0,000 001', '10 000']]]);
+  const f = mcShuffle(`Prefikset <b>${p[0]}</b> betyr «ganger …»`, p[1], p[2]);
+  return { title: 'Prefikser', body: '', fields: [f], hints: ['kilo = tusen, mega = million, milli = tusendel.'], solution: `${p[0]} = × ${p[1]}` };
+};
+GEN['prefiks'] = function (p) {
+  const typer = [
+    () => { const v = rnd(1, 60); return [`${v} kV`, 'V', v * 1000, 'kilo betyr 1000. Gang med 1000.', v / 1000]; },
+    () => { const v = pick([0.3, 0.05, 1.2, 0.75, 0.025, 2.5]); return [`${fmt(v)} V`, 'mV', v * 1000, '1 V = 1000 mV. Gang med 1000.', v / 1000]; },
+    () => { const v = pick([2300, 470, 15000, 6800, 1200, 330]); return [`${v} Ω`, 'kΩ', v / 1000, '1 kΩ = 1000 Ω. Del på 1000.', v * 1000]; },
+    () => { const v = pick([0.45, 0.18, 0.025, 1.5, 0.006, 0.75]); return [`${fmt(v)} A`, 'mA', v * 1000, '1 A = 1000 mA. Gang med 1000.', v / 1000]; },
+    () => { const v = pick([5600000, 2200000, 1500000, 470000]); return [`${v.toLocaleString('nb-NO')} Ω`, 'MΩ', v / 1e6, '1 MΩ = 1 000 000 Ω. Del på 1 000 000.', v * 1e6]; },
+    () => { const v = pick([180, 45, 250, 12, 650]); return [`${v} mA`, 'A', v / 1000, '1000 mA = 1 A. Del på 1000.', v * 1000]; },
+    () => { const v = pick([2.2, 1.5, 0.8, 3.6, 11]); return [`${fmt(v)} kW`, 'W', v * 1000, '1 kW = 1000 W. Gang med 1000.', v / 1000]; },
+    () => { const v = pick([2500, 750, 1800, 3400]); return [`${v} W`, 'kW', v / 1000, '1 kW = 1000 W. Del på 1000.', v * 1000]; }
+  ];
+  const t = (p && p.t) ? p.t : pick(typer)();
+  const f = num(`Hvor mange <b>${t[1]}</b> er ${t[0]}?`, t[2], t[1], { tol: 0.001, traps: [{ v: t[4], msg: 'Du har regnet motsatt vei. Når du går til en <i>mindre</i> enhet blir tallet <i>større</i>, og omvendt.' }] });
+  return { title: 'Gjør om enheter', body: '', fields: [f], hints: [t[3]], solution: `${t[0]} = <b>${fmt(t[2], 6)} ${t[1]}</b>. ${t[3]}` };
+};
+
+/* ---- Ohms lov ---- */
+function trapsOhm(ans, wrongs) { return wrongs.map(w => ({ v: w[0], msg: w[1] })); }
+GEN['ohm-U'] = function (p) {
+  const R = p ? p.R : pick(R_VALG), I = p ? p.I : pick([0.5, 1.5, 2, 2.5, 3, 4, 5, 7.65, 10]);
+  const U = R * I;
+  const f = num('U =', U, 'V', { traps: trapsOhm(U, [[R / I, 'Du delte. Når du skal finne U, skal du <b>gange</b>: U = R · I.'], [I / R, 'Du delte. U = R · I (gange).']]) });
+  return { title: p && p.title || 'Finn spenningen', body: p && p.body || `Det går en strøm på <b>${fmt(I)} A</b> gjennom en resistans på <b>${fmt(R)} Ω</b>. Hvor stor er spenningen over resistansen?`, fields: [f], hints: ['Vi kjenner R og I, og skal finne U.', 'U = R · I'], solution: `U = R · I = ${fmt(R)} Ω · ${fmt(I)} A = <b>${fmt(U)} V</b>` };
+};
+GEN['ohm-I'] = function (p) {
+  const U = p ? p.U : pick([12, 24, 48, 60, 110, 220, 230]), R = p ? p.R : pick(R_VALG);
+  const I = U / R;
+  const f = num('I =', I, 'A', { traps: [{ v: U * R, msg: 'Du ganget. For å finne I deler vi: I = U / R.' }, { v: R / U, msg: 'Du har snudd brøken. I = U / R (spenning delt på resistans).' }] });
+  return { title: p && p.title || 'Finn strømmen', body: p && p.body || `Det ligger en spenning på <b>${fmt(U)} V</b> over en resistans på <b>${fmt(R)} Ω</b>. Hvor stor strøm går det?`, fields: [f], hints: ['Vi kjenner U og R, og skal finne I.', 'I = U / R'], solution: `I = U / R = ${fmt(U)} V / ${fmt(R)} Ω = <b>${fmt(I)} A</b>` };
+};
+GEN['ohm-R'] = function (p) {
+  const U = p ? p.U : pick([12, 24, 48, 110, 220, 230]), I = p ? p.I : pick([0.2, 0.5, 1, 2, 2.5, 4, 5]);
+  const R = U / I;
+  const f = num('R =', R, 'Ω', { traps: [{ v: U * I, msg: 'Du ganget. R = U / I (dele).' }, { v: I / U, msg: 'Du har snudd brøken. R = U / I.' }] });
+  return { title: p && p.title || 'Finn resistansen', body: p && p.body || `Det går en strøm på <b>${fmt(I)} A</b> gjennom en motstand, og spenningen over den er <b>${fmt(U)} V</b>. Hvor stor er resistansen?`, fields: [f], hints: ['Vi kjenner U og I, og skal finne R.', 'R = U / I'], solution: `R = U / I = ${fmt(U)} V / ${fmt(I)} A = <b>${fmt(R)} Ω</b>` };
+};
+GEN['ohm-mA'] = function (p) {
+  const ImA = p ? p.ImA : pick([45, 120, 180, 250, 20, 75]), R = p ? p.R : pick([100, 200, 220, 470, 1000, 150]);
+  const U = ImA / 1000 * R;
+  const f = num('U =', U, 'V', { traps: [{ v: ImA * R, msg: 'Husk å gjøre om <b>mA til A</b> først (del på 1000)!' }] });
+  return { title: p && p.title || 'Ohms lov med milliampere', body: p && p.body || `Hvor stor spenning må til for å drive en strøm på <b>${ImA} mA</b> gjennom en resistans på <b>${R} Ω</b>?`, fields: [f], hints: [`Gjør om til ampere: ${ImA} mA = ${fmt(ImA / 1000)} A`, 'U = R · I'], solution: `${ImA} mA = ${fmt(ImA / 1000)} A. U = R · I = ${R} · ${fmt(ImA / 1000)} = <b>${fmt(U)} V</b>` };
+};
+GEN['ohm-formel'] = function () {
+  const v = pick([
+    ['Du kjenner <b>U og R</b>. Hvilken formel gir strømmen?', 'I = U / R', ['I = U · R', 'I = R / U', 'I = P · U']],
+    ['Du kjenner <b>U og I</b>. Hvilken formel gir resistansen?', 'R = U / I', ['R = U · I', 'R = I / U', 'R = P / I']],
+    ['Du kjenner <b>R og I</b>. Hvilken formel gir spenningen?', 'U = R · I', ['U = R / I', 'U = I / R', 'U = P · R']]
+  ]);
+  const f = mcShuffle(v[0], v[1], v[2]);
+  return { title: 'Velg riktig formel', body: '<div class="trekant">Ohms trekant: <b>U</b> øverst, <b>R · I</b> nederst. Dekk over det du skal finne.</div>', fields: [f], hints: ['Grunnformelen er U = R · I.'], solution: `Riktig: <b>${v[1]}</b>` };
+};
+
+/* ---- Effekt ---- */
+GEN['eff-P'] = function () {
+  const U = pick([12, 24, 230, 230, 400]), I = pick([0.5, 2, 4.35, 6, 8.7, 10, 13]);
+  const P = U * I;
+  return { title: 'Effekt fra spenning og strøm', body: `Et apparat er koblet til <b>${U} V</b> og trekker <b>${fmt(I)} A</b>. Hvor stor effekt bruker det?`, fields: [num('P =', P, 'W', { traps: [{ v: U / I, msg: 'Effekt er U <b>ganger</b> I: P = U · I.' }] })], hints: ['P = U · I'], solution: `P = U · I = ${U} · ${fmt(I)} = <b>${fmt(P)} W</b>` };
+};
+GEN['eff-I'] = function (p) {
+  const P = p ? p.P : pick([500, 1000, 1200, 1500, 2000, 2500, 3000]), U = p ? p.U : 230;
+  const I = P / U;
+  return { title: p && p.title || 'Strøm fra effekt', body: p && p.body || `En panelovn på <b>${P} W</b> er koblet til <b>${U} V</b>. Hvor stor strøm trekker den?`, fields: [num('I =', I, 'A', { traps: [{ v: P * U, msg: 'Du ganget. I = P / U.' }, { v: U / P, msg: 'Brøken er snudd. I = P / U (effekt delt på spenning).' }] })], hints: ['P = U · I, så I = P / U'], solution: `I = P / U = ${P} / ${U} = <b>${fmt(I)} A</b>` };
+};
+GEN['eff-I2R'] = function () {
+  const I = pick([2, 3, 4, 5, 10]), R = pick([5, 10, 12, 20, 47]);
+  const P = I * I * R;
+  return { title: 'Effekt fra strøm og resistans', body: `Det går <b>${I} A</b> gjennom en motstand på <b>${R} Ω</b>. Hvor stor effekt utvikles i motstanden?`, fields: [num('P =', P, 'W', { traps: [{ v: I * R, msg: 'Det du regnet ut er spenningen U = R · I. Effekt: P = I² · R (strømmen i andre!).' }, { v: 2 * I * R, msg: 'I² betyr I · I, ikke 2 · I.' }] })], hints: ['P = I² · R', `I² = ${I} · ${I} = ${I * I}`], solution: `P = I² · R = ${I}² · ${R} = ${I * I} · ${R} = <b>${fmt(P)} W</b>` };
+};
+GEN['eff-U2R'] = function () {
+  const U = pick([12, 24, 60, 230]), R = pick([4, 6, 12, 24, 48, 100]);
+  const P = U * U / R;
+  return { title: 'Effekt fra spenning og resistans', body: `En motstand på <b>${R} Ω</b> er koblet til <b>${U} V</b>. Hvor stor effekt utvikles?`, fields: [num('P =', P, 'W', { traps: [{ v: U / R, msg: 'Det er strømmen I = U / R. For effekt: P = U² / R, eller regn I først og bruk P = U · I.' }] })], hints: ['To veier: P = U² / R, eller først I = U / R og så P = U · I.'], solution: `P = U² / R = ${U}² / ${R} = <b>${fmt(P)} W</b>` };
+};
+GEN['eff-R'] = function () {
+  const P = pick([500, 1000, 1500, 2000]), U = 230;
+  const R = U * U / P;
+  return { title: 'Resistansen i en varmeovn', body: `En varmeovn er merket <b>${P} W / ${U} V</b>. Hvor stor er resistansen i ovnen?`, fields: [num('R =', R, 'Ω', { traps: [{ v: P / U, msg: 'Det er strømmen I = P / U. Fortsett: R = U / I.' }] })], hints: ['Regn først strømmen: I = P / U', 'Så R = U / I   (eller direkte: R = U² / P)'], solution: `I = ${P}/${U} = ${fmt(P / U)} A, R = U / I = <b>${fmt(R)} Ω</b>  (eller R = U²/P)` };
+};
+
+/* ---- Seriekobling ---- */
+GEN['serie-full'] = function (p) {
+  const n = p ? p.R.length : pick([2, 3]);
+  const Rs = p ? p.R : shuffle(R_VALG.slice(0, 13)).slice(0, n);
+  const U = p ? p.U : pick([12, 24, 30, 48, 60, 230]);
+  const Rt = Rs.reduce((a, b) => a + b, 0), I = U / Rt, P = U * I;
+  const Rpar = 1 / Rs.reduce((a, b) => a + 1 / b, 0);
+  const fields = [num('a) R<sub>tot</sub> =', Rt, 'Ω', { traps: [{ v: Rpar, msg: 'Det er formelen for <b>parallell</b>. I serie legger vi bare sammen: R<sub>tot</sub> = R1 + R2 + …' }] }),
+    num('b) I =', I, 'A', { traps: [{ v: U / Rs[0], msg: 'Bruk den <b>totale</b> resistansen: I = U / R<sub>tot</sub>.' }] })];
+  Rs.forEach((r, i) => fields.push(num(`c) U<sub>R${i + 1}</sub> =`, r * I, 'V', { traps: [{ v: U, msg: 'Spenningen deler seg i en seriekobling. U<sub>R</sub> = R · I.' }] })));
+  fields.push(num('d) P =', P, 'W'));
+  const body = svgSerie(`U=${U}V`, 'I', Rs.map((r, i) => ({ lbl: `R${i + 1}=${r}Ω`, u: `U${i + 1}` }))) + `<p>Regn ut a) total resistans, b) strømmen, c) delspenningene og d) effekten kretsen utvikler.</p>`;
+  return { title: p && p.title || 'Seriekobling', body, fields,
+    hints: ['Serie: R<sub>tot</sub> = R1 + R2 (+ R3)', 'Strømmen er den samme overalt i en seriekobling: I = U / R<sub>tot</sub>', 'Delspenning: U<sub>R1</sub> = R1 · I. Sjekk: delspenningene skal summere til U.', 'Effekt: P = U · I'],
+    solution: `R<sub>tot</sub> = ${Rs.join(' + ')} = <b>${fmt(Rt)} Ω</b><br>I = ${U} / ${fmt(Rt)} = <b>${fmt(I)} A</b><br>` + Rs.map((r, i) => `U<sub>R${i + 1}</sub> = ${r} · ${fmt(I)} = <b>${fmt(r * I)} V</b>`).join('<br>') + `<br>Sjekk: sum = ${fmt(U)} V ✓<br>P = U · I = <b>${fmt(P)} W</b>` };
+};
+GEN['serie-fraI'] = function (p) {
+  const Rs = p ? p.R : shuffle([10, 14, 22, 27, 33, 47, 56]).slice(0, 3);
+  const ImA = p ? p.ImA : pick([20, 45, 50, 100, 150]);
+  const I = ImA / 1000, Rt = Rs.reduce((a, b) => a + b, 0), U = Rt * I;
+  const fields = [num('a) U =', U, 'V', { traps: [{ v: Rt * ImA, msg: 'Gjør om mA til A først (del på 1000).' }] })];
+  Rs.forEach((r, i) => fields.push(num(`b) U<sub>R${i + 1}</sub> =`, r * I, 'V')));
+  fields.push(num('c) P =', U * I, 'W'));
+  const body = svgSerie('U=?', `I=${ImA}mA`, Rs.map((r, i) => ({ lbl: `R${i + 1}=${r}Ω` }))) + '<p>Beregn a) hovedspenningen U, b) delspenningene og c) effekten.</p>';
+  return { title: p && p.title || 'Seriekobling – kjent strøm', body, fields, hints: [`${ImA} mA = ${fmt(I)} A`, 'R<sub>tot</sub> = R1 + R2 + R3, U = R<sub>tot</sub> · I', 'U<sub>R</sub> = R · I, P = U · I'],
+    solution: `I = ${fmt(I)} A, R<sub>tot</sub> = ${Rt} Ω, U = ${Rt} · ${fmt(I)} = <b>${fmt(U)} V</b><br>` + Rs.map((r, i) => `U<sub>R${i + 1}</sub> = ${r} · ${fmt(I)} = <b>${fmt(r * I)} V</b>`).join('<br>') + `<br>P = <b>${fmt(U * I)} W</b>` };
+};
+GEN['serie-delsp'] = function (p) {
+  const U1 = p ? p.U1 : pick([4, 6, 9, 14, 20]), U2 = p ? p.U2 : pick([3, 6, 12, 10]);
+  const R1 = p ? p.R1 : pick([100, 200, 700, 470]);
+  const U = U1 + U2, I = U1 / R1;
+  const body = svgSerie('U=?', 'I', [{ lbl: `U_R1=${U1}V` }, { lbl: `U_R2=${U2}V` }]) + `<p>a) Hvor høy blir den totale spenningen U? b) R1 er på ${R1} Ω. Hvor stor strøm går det i kretsen?</p>`;
+  return { title: p && p.title || 'Seriekobling – delspenninger', body, fields: [num('a) U =', U, 'V'), num('b) I =', I, 'A', { traps: [{ v: U / R1, msg: 'Bruk spenningen <b>over R1</b> (U<sub>R1</sub>) sammen med R1.' }, { v: I * 1000, msg: 'Svaret skal være i A, ikke mA.' }] })],
+    hints: ['I serie summeres delspenningene: U = U<sub>R1</sub> + U<sub>R2</sub>', 'Strømmen gjennom R1: I = U<sub>R1</sub> / R1'], solution: `U = ${U1} + ${U2} = <b>${U} V</b><br>I = U<sub>R1</sub> / R1 = ${U1} / ${R1} = <b>${fmt(I)} A</b> (= ${fmt(I * 1000)} mA)` };
+};
+
+/* ---- Parallellkobling ---- */
+function rPar(rs) { return 1 / rs.reduce((a, b) => a + 1 / b, 0); }
+GEN['par-full'] = function (p) {
+  const Rs = p ? p.R : (pick([2, 3]) === 2 ? pick([[5, 5], [5, 15], [10, 10], [6, 12], [20, 30], [10, 40]]) : pick([[4, 6, 12], [10, 20, 20], [6, 6, 12], [12, 24, 24]]));
+  const U = p ? p.U : pick([24, 40, 60, 230]);
+  const ac = U === 230;
+  const Rt = rPar(Rs), It = U / Rt;
+  const fields = [num('a) R<sub>tot</sub> =', Rt, 'Ω', { traps: [{ v: Rs.reduce((a, b) => a + b, 0), msg: 'Du la sammen – det er for <b>serie</b>. I parallell blir R<sub>tot</sub> <i>mindre</i> enn den minste motstanden.' }] })];
+  Rs.forEach((r, i) => fields.push(num(`b) I<sub>R${i + 1}</sub> =`, U / r, 'A', { traps: [{ v: It, msg: 'Det er totalstrømmen. Delstrømmen: I<sub>R</sub> = U / R (hele spenningen ligger over hver gren).' }] })));
+  fields.push(num('c) I<sub>tot</sub> =', It, 'A'));
+  fields.push(num('d) P<sub>tot</sub> =', U * It, 'W'));
+  const body = svgParallell(`U=${U}V`, 'I', Rs.map((r, i) => ({ lbl: `R${i + 1}=${r}Ω`, i: `I${i + 1}` })), ac) + '<p>Regn ut a) total motstand, b) delstrømmene, c) totalstrømmen og d) total effekt.</p>';
+  const formel = Rs.length === 2 ? `R<sub>tot</sub> = (R1 · R2)/(R1 + R2) = (${Rs[0]}·${Rs[1]})/(${Rs[0]}+${Rs[1]})` : `1/R<sub>tot</sub> = ${Rs.map(r => '1/' + r).join(' + ')}`;
+  return { title: p && p.title || 'Parallellkobling', body, fields,
+    hints: ['Parallell: spenningen er den <b>samme</b> over alle grenene.', Rs.length === 2 ? 'To motstander: R<sub>tot</sub> = (R1·R2)/(R1+R2) – «produkt delt på sum»' : '1/R<sub>tot</sub> = 1/R1 + 1/R2 + 1/R3. Regn ut høyresiden og ta 1 delt på svaret (1/x-knappen).', 'Delstrøm I<sub>R1</sub> = U / R1. Totalstrøm = summen av delstrømmene (eller U / R<sub>tot</sub>).', 'P = U · I<sub>tot</sub>'],
+    solution: `${formel} = <b>${fmt(Rt)} Ω</b><br>` + Rs.map((r, i) => `I<sub>R${i + 1}</sub> = ${U}/${r} = <b>${fmt(U / r)} A</b>`).join('<br>') + `<br>I<sub>tot</sub> = <b>${fmt(It)} A</b><br>P = ${U} · ${fmt(It)} = <b>${fmt(U * It)} W</b>` };
+};
+GEN['par-effekt'] = function (p) {
+  const Ps = p ? p.P : shuffle([200, 500, 750, 1000, 1200, 1500, 2000]).slice(0, 3);
+  const U = 230, Pt = Ps.reduce((a, b) => a + b, 0), IB = Pt / U;
+  const fields = [num('a) P<sub>tot</sub> =', Pt, 'W')];
+  Ps.forEach((x, i) => fields.push(num(`b) I${i + 1} =`, x / U, 'A', { traps: [{ v: x * U, msg: 'I = P / U (dele).' }] })));
+  fields.push(num('c) I<sub>B</sub> =', IB, 'A'));
+  fields.push(num('d) R<sub>tot</sub> =', U / IB, 'Ω', { traps: [{ v: Pt / IB, msg: 'R = U / I.' }] }));
+  const body = svgParallell('U=230V', 'I_B', Ps.map((x, i) => ({ lbl: `P${i + 1}=${x}W`, i: `I${i + 1}` })), true) + '<p>a) Total effekt, b) delstrømmene, c) hovedstrømmen I<sub>B</sub>, d) total motstand.</p>';
+  return { title: p && p.title || 'Parallelle laster med effekt', body, fields, hints: ['Total effekt = summen av effektene', 'Delstrøm: I = P / U', 'I<sub>B</sub> = summen av delstrømmene (eller P<sub>tot</sub> / U)', 'R<sub>tot</sub> = U / I<sub>B</sub>'],
+    solution: `P<sub>tot</sub> = <b>${Pt} W</b><br>` + Ps.map((x, i) => `I${i + 1} = ${x}/230 = <b>${fmt(x / U)} A</b>`).join('<br>') + `<br>I<sub>B</sub> = ${Pt}/230 = <b>${fmt(IB)} A</b><br>R<sub>tot</sub> = 230 / ${fmt(IB)} = <b>${fmt(U / IB)} Ω</b>` };
+};
+GEN['par-P1'] = function (p) {
+  const Rs = p ? p.R : pick([[5, 15], [10, 30], [6, 12], [4, 12]]), U = p ? p.U : pick([24, 40, 48]);
+  const P1 = U * U / Rs[0];
+  return { title: 'Effekt i én gren', body: svgParallell(`U=${U}V`, 'I', Rs.map((r, i) => ({ lbl: `R${i + 1}=${r}Ω` }))) + '<p>Hvor stor effekt utvikles i motstanden R1?</p>', fields: [num('P<sub>R1</sub> =', P1, 'W', { traps: [{ v: U * U / rPar(Rs), msg: 'Det er total effekt. Bruk bare R1: P = U² / R1.' }] })],
+    hints: ['Hele spenningen ligger over R1.', 'P = U² / R1  (eller I<sub>R1</sub> = U/R1 og P = U · I<sub>R1</sub>)'], solution: `P<sub>R1</sub> = ${U}² / ${Rs[0]} = <b>${fmt(P1)} W</b>` };
+};
+GEN['krets-mc'] = function () {
+  const v = pick([
+    ['I en <b>seriekobling</b> er … lik gjennom alle komponentene.', 'strømmen', ['spenningen', 'effekten', 'resistansen']],
+    ['I en <b>parallellkobling</b> er … lik over alle grenene.', 'spenningen', ['strømmen', 'effekten', 'resistansen']],
+    ['Når du kobler flere motstander i <b>parallell</b>, blir total resistans …', 'mindre enn den minste motstanden', ['større enn den største motstanden', 'lik summen av motstandene', 'lik den største motstanden']],
+    ['Når du kobler motstander i <b>serie</b>, blir total resistans …', 'summen av motstandene', ['mindre enn den minste', 'gjennomsnittet', 'produktet delt på summen']],
+    ['Stikkontaktene i et hus er koblet i …', 'parallell', ['serie', 'blandet', 'stjerne']]
+  ]);
+  return { title: 'Serie eller parallell?', body: '', fields: [mcShuffle(v[0], v[1], v[2])], hints: ['Serie = én vei for strømmen. Parallell = flere veier, samme spenning.'], solution: `Riktig: <b>${v[1]}</b>` };
+};
+
+/* ---- Resistivitet ---- */
+GEN['rho-R'] = function (p) {
+  const mat = p ? p.mat : pick(['Cu', 'Cu', 'Al']);
+  const l = p ? p.l : (mat === 'Cu' ? pick([25, 40, 80, 130, 200]) : pick([50, 80, 120])), A = p ? p.A : (mat === 'Cu' ? pick([1.5, 2.5, 4, 6, 10]) : pick([16, 25, 50, 95, 150]));
+  const rho = RHO[mat], R = rho * l / A;
+  const f = num('R =', R, 'Ω', { accept: RHO_ACCEPT[mat].map(rr => rr * l / A), traps: [{ v: 2 * R, msg: 'Her spør vi om <b>én</b> ledning, så du skal ikke gange med 2.' }, { v: rho * A / l, msg: 'Lengden skal stå i telleren og tverrsnittet i nevneren: R = ρ · l / A.' }] });
+  return { title: p && p.title || 'Resistans i en ledning', body: p && p.body || `Beregn resistansen i en <b>${MATNAVN[mat]}</b>-ledning som er <b>${l} m</b> lang og har et tverrsnitt på <b>${fmt(A)} mm²</b>.`, fields: [f],
+    hints: ['R = ρ · l / A', `ρ for ${MATNAVN[mat]} = ${fmt(rho)} Ω·mm²/m`], solution: `R = ρ · l / A = ${fmt(rho)} · ${l} / ${fmt(A)} = <b>${fmt(R)} Ω</b>` };
+};
+GEN['rho-RL'] = function (p) {
+  const l = p ? p.l : pick([20, 30, 34, 50, 60]), A = p ? p.A : pick([1.5, 2.5, 4]);
+  const RL = RHO.Cu * l * 2 / A;
+  const f = num('R<sub>L</sub> =', RL, 'Ω', { accept: RHO_ACCEPT.Cu.map(rr => rr * l * 2 / A), traps: [{ v: RL / 2, msg: 'Du glemte å gange med 2. Strømmen går <b>fram</b> i én leder og <b>tilbake</b> i den andre – kabellengden telles to ganger.' }] });
+  return { title: p && p.title || 'Resistansen i en kabel (fram og tilbake)', body: p && p.body || `En kabel <b>2×${fmt(A)} mm² Cu</b> er <b>${l} m</b> lang og forsyner en last. Regn ut kabelens resistans R<sub>L</sub> (begge lederne, fram og tilbake).`, fields: [f],
+    hints: ['R<sub>L</sub> = ρ · l · 2 / A', 'ρ<sub>Cu</sub> = 0,0175 Ω·mm²/m'], solution: `R<sub>L</sub> = 0,0175 · ${l} · 2 / ${fmt(A)} = <b>${fmt(RL)} Ω</b>` };
+};
+GEN['rho-l'] = function (p) {
+  const A = p ? p.A : pick([1.5, 2.5, 4]), l0 = p ? null : pick([30, 50, 75, 100]);
+  const R = p ? p.R : r2(RHO.Cu * l0 / A, 4);
+  const l = R * A / RHO.Cu;
+  return { title: 'Finn lengden', body: `Regn ut lengden på en kobberledning som har en resistans på <b>${fmt(R, 4)} Ω</b> og et tverrsnitt på <b>${fmt(A)} mm²</b>.`, fields: [num('l =', l, 'm', { accept: RHO_ACCEPT.Cu.map(rr => R * A / rr), traps: [{ v: R * RHO.Cu / A, msg: 'Snu formelen riktig: l = R · A / ρ.' }] })],
+    hints: ['R = ρ · l / A  →  l = R · A / ρ'], solution: `l = R · A / ρ = ${fmt(R, 4)} · ${fmt(A)} / 0,0175 = <b>${fmt(l)} m</b>` };
+};
+GEN['rho-A'] = function (p) {
+  const l = p ? p.l : pick([40, 65, 80, 120]), A0 = p ? null : pick([1.5, 2.5, 4, 6]);
+  const R = p ? p.R : r2(RHO.Cu * l / A0, 4);
+  const A = RHO.Cu * l / R;
+  return { title: 'Finn tverrsnittet', body: `Hvor stort er tverrsnittet på en kobberledning som er <b>${l} m</b> lang når motstanden er målt til <b>${fmt(R, 4)} Ω</b>?`, fields: [num('A =', A, 'mm²', { accept: RHO_ACCEPT.Cu.map(rr => rr * l / R) })],
+    hints: ['R = ρ · l / A  →  A = ρ · l / R'], solution: `A = ρ · l / R = 0,0175 · ${l} / ${fmt(R, 4)} = <b>${fmt(A)} mm²</b>` };
+};
+GEN['rho-mc'] = function () {
+  const v = pick([
+    ['Hvilket materiale leder strøm <b>best</b>?', 'Sølv', ['Kobber', 'Aluminium', 'Jern']],
+    ['Hvilket materiale er mest brukt i installasjonskabler fordi det leder godt og er rimelig?', 'Kobber', ['Sølv', 'Jern', 'Gull']],
+    ['Hva skjer med resistansen hvis kabelen blir <b>dobbelt så lang</b>?', 'Den dobles', ['Den halveres', 'Den blir uendret', 'Den firedobles']],
+    ['Hva skjer med resistansen hvis tverrsnittet blir <b>dobbelt så stort</b>?', 'Den halveres', ['Den dobles', 'Den blir uendret', 'Den firedobles']],
+    ['Hva er ρ (resistiviteten) for kobber som vi bruker i oppgavene?', '0,0175 Ω·mm²/m', ['0,028 Ω·mm²/m', '1,75 Ω·mm²/m', '0,175 Ω·mm²/m']],
+    ['Hvorfor ganger vi med 2 i R<sub>L</sub> = ρ · l · 2 / A?', 'Strømmen går fram i én leder og tilbake i den andre', ['Fordi det er to faser', 'For å ha sikkerhetsmargin', 'Fordi jordlederen også teller']]
+  ]);
+  return { title: 'Resistivitet', body: '', fields: [mcShuffle(v[0], v[1], v[2])], hints: ['R = ρ · l / A – lengre kabel gir mer motstand, tykkere kabel gir mindre.'], solution: `Riktig: <b>${v[1]}</b>` };
+};
+
+/* ---- Spenningsfall ---- */
+function sfGen(p, mode) {
+  const A = p ? p.A : pick([1.5, 1.5, 2.5, 6]), l = p ? p.l : pick([15, 22, 29, 34, 38, 45]), I = p ? p.I : pick([3.8, 4, 8, 10, 12, 13, 16]);
+  const kt = p && p.ktype || (A >= 6 ? 'PFSP' : 'PR');
+  const RL = RHO.Cu * l * 2 / A, dU = I * RL, RPE = RHO.Cu * l / A;
+  const acc = RHO_ACCEPT.Cu;
+  const kabel = `Kabel ${l} m, ${kt} 2×${fmt(A)} mm² Cu`;
+  const trRL = [{ v: RL / 2, msg: 'Husk ×2 – strømmen går fram og tilbake.' }];
+  if (mode === 'U2') {
+    const U1 = p ? p.U1 : pick([230, 230, 220, 48, 24]), U2 = U1 - dU;
+    return { title: p && p.title || 'Spenning ved lasten', body: svgKurs({ I: `${fmt(I)} A`, kabel, U1: `${U1} V`, U2: '?', u2q: 1 }) + `<p>Vi måler <b>${fmt(I)} A</b>. Spenningen ved vernet er <b>${U1} V</b>. Kabelen er ${l} m lang, type ${kt} 2×${fmt(A)} mm² Cu.</p>`,
+      fields: [num('a) R<sub>L</sub> =', RL, 'Ω', { accept: acc.map(r => r * l * 2 / A), traps: trRL }), num('b) ΔU =', dU, 'V', { accept: acc.map(r => I * r * l * 2 / A), traps: [{ v: dU / 2, msg: 'R<sub>L</sub> må ha med ×2.' }] }), num('c) U2 =', U2, 'V', { tol: 0.003, accept: acc.map(r => U1 - I * r * l * 2 / A), traps: [{ v: U1 + dU, msg: 'Spenningen <b>synker</b> gjennom kabelen. Ved lasten: U2 = U1 − ΔU.' }] }), num('d) R<sub>PE</sub> (kontinuitet jordleder) ≈', RPE, 'Ω', { accept: acc.map(r => r * l / A), traps: [{ v: RL, msg: 'Jordlederen er <b>én</b> leder – ikke gang med 2: R = ρ · l / A.' }] })],
+      hints: ['R<sub>L</sub> = ρ · l · 2 / A', 'ΔU = I · R<sub>L</sub>', 'U2 = U1 − ΔU', 'Jordleder: én leder med samme tverrsnitt → R = ρ · l / A. Svaret skal være lavt (nær 0 Ω).'],
+      solution: `R<sub>L</sub> = 0,0175·${l}·2/${fmt(A)} = <b>${fmt(RL)} Ω</b><br>ΔU = ${fmt(I)} · ${fmt(RL)} = <b>${fmt(dU)} V</b><br>U2 = ${U1} − ${fmt(dU)} = <b>${fmt(U2, 2)} V</b><br>R<sub>PE</sub> = 0,0175·${l}/${fmt(A)} = <b>${fmt(RPE)} Ω</b> (lav verdi = god forbindelse)` };
+  }
+  if (mode === 'U1') {
+    const U2 = p ? p.U2 : pick([219, 222, 224, 226]), U1 = U2 + dU;
+    return { title: p && p.title || 'Spenning ved vernet', body: svgKurs({ I: `${fmt(I)} A`, kabel, U1: '?', U2: `${U2} V`, u1q: 1 }) + `<p>Vi måler <b>${fmt(I)} A</b>. Spenningen over belastningen er <b>${U2} V</b>. Kabelen er ${l} m lang, type ${kt} 2×${fmt(A)} mm² Cu.</p>`,
+      fields: [num('a) R<sub>L</sub> =', RL, 'Ω', { accept: acc.map(r => r * l * 2 / A), traps: trRL }), num('b) ΔU =', dU, 'V', { accept: acc.map(r => I * r * l * 2 / A), traps: [{ v: dU / 2, msg: 'R<sub>L</sub> må ha med ×2.' }] }), num('c) U1 =', U1, 'V', { tol: 0.003, accept: acc.map(r => U2 + I * r * l * 2 / A), traps: [{ v: U2 - dU, msg: 'Ved vernet er spenningen <b>høyere</b> enn ved lasten: U1 = U2 + ΔU.' }] }), num('d) R<sub>PE</sub> ≈', RPE, 'Ω', { accept: acc.map(r => r * l / A), traps: [{ v: RL, msg: 'Jordlederen er én leder: R = ρ · l / A (ikke ×2).' }] })],
+      hints: ['R<sub>L</sub> = ρ · l · 2 / A', 'ΔU = I · R<sub>L</sub>', 'U1 = U2 + ΔU (spenningen er høyest ved vernet)', 'Jordleder: R = ρ · l / A'],
+      solution: `R<sub>L</sub> = <b>${fmt(RL)} Ω</b><br>ΔU = ${fmt(I)} · ${fmt(RL)} = <b>${fmt(dU)} V</b><br>U1 = ${U2} + ${fmt(dU)} = <b>${fmt(U1, 2)} V</b><br>R<sub>PE</sub> = <b>${fmt(RPE)} Ω</b>` };
+  }
+  /* bare ΔU */
+  return { title: p && p.title || 'Spenningsfall i kabel', body: p && p.body || `En varmeovn er koblet til en kabel <b>2×${fmt(A)} mm² Cu</b> som er <b>${l} m</b> lang. Strømmen i kabelen er <b>${fmt(I)} A</b>. Regn ut spenningsfallet.`,
+    fields: [num('R<sub>L</sub> =', RL, 'Ω', { accept: acc.map(r => r * l * 2 / A), traps: trRL }), num('ΔU =', dU, 'V', { accept: acc.map(r => I * r * l * 2 / A), traps: [{ v: dU / 2, msg: 'Husk ×2 i R<sub>L</sub>.' }] }), num('ΔU i % av 230 V =', dU / 230 * 100, '%', { accept: acc.map(r => I * r * l * 2 / A / 230 * 100) })],
+    hints: ['R<sub>L</sub> = ρ · l · 2 / A', 'ΔU = I · R<sub>L</sub>', 'ΔU% = ΔU / 230 · 100'],
+    solution: `R<sub>L</sub> = 0,0175·${l}·2/${fmt(A)} = <b>${fmt(RL)} Ω</b><br>ΔU = ${fmt(I)} · ${fmt(RL)} = <b>${fmt(dU)} V</b><br>ΔU% = ${fmt(dU)}/230·100 = <b>${fmt(dU / 230 * 100, 2)} %</b>` };
+}
+GEN['sf-dU'] = p => sfGen(p, 'dU');
+GEN['sf-U2'] = p => sfGen(p, 'U2');
+GEN['sf-U1'] = p => sfGen(p, 'U1');
+
+/* ---- Kabelberegning (korte deloppgaver) ---- */
+GEN['kab-IBIn'] = function () {
+  const P = pick([1800, 2500, 3000, 3400, 3800, 4500, 5000, 5500, 6000, 7200]);
+  const IB = P / 230, In = velgVern(IB);
+  return { title: 'Belastningsstrøm og vern', body: `En kurs (230 V) skal forsyne <b>${P} W</b>. Finn belastningsstrømmen og velg vern (standardstørrelser: ${VERN.join(', ')} A).`,
+    fields: [num('I<sub>B</sub> =', IB, 'A'), mc('I<sub>n</sub> =', VERN.map(v => v + ' A'), VERN.indexOf(In), { explain: 'Velg det <b>minste</b> vernet som er større enn eller lik I<sub>B</sub>.' })],
+    hints: ['I<sub>B</sub> = P / U', 'Krav: I<sub>B</sub> ≤ I<sub>n</sub>. Ta nærmeste standardstørrelse oppover.'], solution: `I<sub>B</sub> = ${P}/230 = <b>${fmt(IB)} A</b> → I<sub>n</sub> = <b>${In} A</b>` };
+};
+GEN['kab-korr'] = function () {
+  const met = pick(['A1', 'A2', 'C']), A = pick([1.5, 2.5, 4, 6, 10]), T = pick([20, 25, 35, 40, 45]), nk = pick([1, 2, 3, 4]);
+  const iz0 = izTab('Cu', met, A), kt = KT[T], kg = KG[nk], iz = iz0 * kt * kg;
+  return { title: 'Korriger strømføringsevnen', body: `Kabel ${fmt(A)} mm² Cu, metode <b>${met}</b>, I<sub>z</sub> fra tabell = <b>${fmt(iz0)} A</b>. Omgivelsestemperatur <b>${T} °C</b>, <b>${nk}</b> kabel${nk > 1 ? 'er' : ''} til sammen.`,
+    fields: [num('Temperaturfaktor k<sub>t</sub> =', kt, '', { tol: 0.001 }), num('Faktor for antall kabler k<sub>g</sub> =', kg, '', { tol: 0.001 }), num('Ny I<sub>z</sub> =', iz, 'A', { traps: [{ v: iz0 / kt / kg, msg: 'Faktorene skal <b>ganges</b> med I<sub>z</sub>, ikke deles.' }] })],
+    hints: ['k<sub>t</sub> (52B-14): 20 °C → 1,12 · 25 °C → 1,06 · 30 °C → 1,00 · 35 °C → 0,94 · 40 °C → 0,87 · 45 °C → 0,79', 'k<sub>g</sub> (52B-17): 1 → 1,00 · 2 → 0,80 · 3 → 0,70 · 4 → 0,65', 'Ny I<sub>z</sub> = I<sub>z</sub> · k<sub>t</sub> · k<sub>g</sub>'], usesTable: true,
+    solution: `k<sub>t</sub> = ${fmt(kt)}, k<sub>g</sub> = ${fmt(kg)}<br>Ny I<sub>z</sub> = ${fmt(iz0)} · ${fmt(kt)} · ${fmt(kg)} = <b>${fmt(iz)} A</b>` };
+};
+GEN['kab-krav'] = function () {
+  const bolig = Math.random() < 0.6, A = bolig ? pick([1.5, 2.5, 4, 6]) : pick([2.5, 4, 6, 10]);
+  const In = pick([10, 13, 16, 20, 25, 32]), k = bolig ? pick([1.3, 1.39]) : 1.45;
+  const iz = r2(izTab('Cu', pick(['A2', 'C']), A) * pick([1, 0.94, 0.8, 0.7]), 1);
+  const IB = r2(In * pick([0.7, 0.85, 0.95]), 1);
+  const sma = bolig && A <= 4, I2 = k * In;
+  const k1 = sma ? IB <= In : In <= iz, k2 = sma ? I2 <= iz : I2 <= 1.45 * iz;
+  const kravOpts1 = ['I<sub>B</sub> ≤ I<sub>n</sub>', 'I<sub>n</sub> ≤ I<sub>z</sub>', 'I₂ ≤ I<sub>z</sub>', 'I₂ ≤ 1,45 · I<sub>z</sub>'];
+  const fasit1 = sma ? 'I<sub>B</sub> ≤ I<sub>n</sub>' : 'I<sub>n</sub> ≤ I<sub>z</sub>', fasit2 = sma ? 'I₂ ≤ I<sub>z</sub>' : 'I₂ ≤ 1,45 · I<sub>z</sub>';
+  return { title: 'Krav 1 og krav 2', body: `<b>${bolig ? 'Bolig' : 'Bedrift/næringsbygg'}</b>, kabel <b>${fmt(A)} mm²</b> Cu. I<sub>B</sub> = ${fmt(IB)} A, vern I<sub>n</sub> = <b>${In} A</b> med I₂ = <b>${fmt(k)} · I<sub>n</sub></b>. Korrigert I<sub>z</sub> = <b>${fmt(iz)} A</b>.`,
+    fields: [mc('Hvilket krav 1 gjelder?', kravOpts1, kravOpts1.indexOf(fasit1)), mc('Er krav 1 oppfylt?', ['Ja', 'Nei'], k1 ? 0 : 1), num('I₂ =', I2, 'A'), mc('Hvilket krav 2 gjelder?', kravOpts1, kravOpts1.indexOf(fasit2)), mc('Er krav 2 oppfylt?', ['Ja', 'Nei'], k2 ? 0 : 1)],
+    hints: ['Bolig og tverrsnitt ≤ 4 mm²: Krav 1: I<sub>B</sub> ≤ I<sub>n</sub>. Krav 2: I₂ ≤ I<sub>z</sub> (skjerpet pga. brannfare).', 'Bedrift, eller ≥ 6 mm² i bolig: Krav 1: I<sub>n</sub> ≤ I<sub>z</sub>. Krav 2: I₂ ≤ 1,45 · I<sub>z</sub>.', 'I₂ = faktor · I<sub>n</sub>'],
+    solution: `${sma ? 'Bolig ≤ 4 mm²' : (bolig ? 'Bolig ≥ 6 mm²' : 'Bedrift')}: Krav 1: ${fasit1} → ${k1 ? 'OK' : 'IKKE OK'}<br>I₂ = ${fmt(k)} · ${In} = <b>${fmt(I2)} A</b>. Krav 2: ${fasit2}${sma ? '' : ` (1,45 · ${fmt(iz)} = ${fmt(1.45 * iz)})`} → ${k2 ? 'OK' : 'IKKE OK'}` };
+};
+GEN['kab-tabell'] = function () {
+  const met = pick(['A1', 'A2', 'C']), A = pick([1.5, 2.5, 4, 6, 10]);
+  const v = izTab('Cu', met, A);
+  return { title: 'Strømføringsevne – kan du tallene?', body: `Hva er I<sub>z</sub> for <b>${fmt(A)} mm² Cu</b>, PVC/termoplast, 2 belastede ledere, metode <b>${met}</b> (${METODE_TEKST[met]})?`,
+    fields: [num('I<sub>z</sub> =', v, 'A', { tol: 0.001 })], hints: ['Huskeregel 2,5 mm²: A1 = 19,5 · A2 = 18,5 · C = 27', 'A2 er alltid litt lavere enn A1, og C (åpen på vegg) er høyest.'], usesTable: true,
+    solution: `Tabell 52B-2: <b>${fmt(v)} A</b>` };
+};
+GEN['kab-metode'] = function () {
+  const m = pick(METODER);
+  const opts = shuffle(METODER).slice(0, 4); if (opts.indexOf(m) < 0) opts[0] = m;
+  return { title: 'Forlegningsmetode', body: `Hvilken referansemetode er dette: <b>${METODE_TEKST[m]}</b>?`, fields: [mc('Metode:', opts, opts.indexOf(m))], hints: ['A = i rør i <b>isolert</b> vegg (1 = enkeltledere, 2 = kabel). B = i rør <b>på</b> vegg. C = direkte på vegg. D = i jord.'], solution: `<b>${m}</b>: ${METODE_TEKST[m]}` };
+};
+GEN['kab-regel'] = function () {
+  const A = pick([1.5, 2.5, 4]), met = pick(['A1', 'A2', 'C']);
+  const mx = maksVernBolig(A, met);
+  const opts = ['10 A', '13 A', '16 A', '20 A', '25 A'];
+  return { title: 'Regel for små tverrsnitt (bolig)', body: `Hva er det <b>største vernet</b> du kan bruke på <b>${fmt(A)} mm²</b> Cu i bolig, forlagt etter metode <b>${met}</b>?`, fields: [mc('Maks vern:', opts, opts.indexOf(mx + ' A'))],
+    hints: ['1,5 mm²: 10 A (A1/A2), ellers 13 A', '2,5 mm²: aldri over 16 A', '4 mm²: 20 A (A1/A2), ellers 25 A'], solution: `<b>${mx} A</b>` };
+};
+
+/* ---- Motor ---- */
+function motorData(p) {
+  if (p) return p;
+  const P2 = pick([0.75, 1.1, 1.5, 2.2, 3, 4, 5.5, 7.5, 11]);
+  const ns = pick([3000, 1500, 1500, 1000]);
+  const s = pick([3, 4, 5, 5.5, 6, 7]) / 100;
+  const n = Math.round(ns * (1 - s) / 5) * 5;
+  const cos = pick([0.76, 0.79, 0.8, 0.82, 0.84, 0.86]);
+  const eta = pick([0.74, 0.78, 0.8, 0.82, 0.85, 0.87]);
+  const IY = r2(P2 * 1000 / (SQ3 * 400 * cos * eta), 1);
+  const ID = r2(IY * SQ3, 1);
+  return { P2, n, cos, UY: 400, UD: 230, IY, ID, f: 50, IP: pick(['IP 54', 'IP 55', 'IP 34', 'IP 44']), typ: 'MT' + rnd(71, 132) + rnd(10, 99) + '-' + (ns === 3000 ? 2 : ns === 1500 ? 4 : 6), hk: r2(P2 * 1.341, 1) };
+}
+function motorSkilt(d) {
+  return `<div class="skilt"><div class="sk-row"><span>Mot. 3 ~ ${d.f} Hz</span><span>IEC 60034-1</span></div><div class="sk-row"><span>${d.typ}</span><span>${d.IP}</span></div><div class="sk-row"><span>${fmt(d.P2)} kW &nbsp; ${fmt(d.hk)} hp</span><span>${d.n} r/min</span></div><div class="sk-row"><span>${d.UY} V Y &nbsp; ${fmt(d.IY)} A</span><span>${d.UD} V Δ &nbsp; ${fmt(d.ID)} A</span></div><div class="sk-row"><span>${d.cls || 'Class F'}</span><span>cos φ = ${fmt(d.cos)}</span></div></div>`;
+}
+GEN['motor-les'] = function (p) {
+  const d = motorData(p);
+  const ipOpts = ['IP 34', 'IP 44', 'IP 54', 'IP 55'];
+  if (ipOpts.indexOf(d.IP) < 0) ipOpts[0] = d.IP;
+  return { title: p && p.title || 'Les merkeskiltet', body: motorSkilt(d) + '<p>Fyll inn informasjonen fra skiltet.</p>',
+    fields: [num('Frekvens:', d.f, 'Hz', { tol: 0.001 }), num('Avgitt effekt (på akslingen):', d.P2, 'kW', { tol: 0.001, traps: [{ v: d.hk, msg: 'Det er hestekrefter (hp). Vi vil ha kW.' }] }), num('Turtall ved full belastning:', d.n, 'r/min', { tol: 0.001 }), mc('Kapslingsgrad:', ipOpts, ipOpts.indexOf(d.IP)),
+      num('Spenning i stjerne (Y):', d.UY, 'V', { tol: 0.001, traps: [{ v: d.UD, msg: 'Y = stjerne er den <b>høyeste</b> spenningen på skiltet.' }] }), num('Spenning i trekant (Δ):', d.UD, 'V', { tol: 0.001 }),
+      num('Strøm i stjerne:', d.IY, 'A', { tol: 0.001, traps: [{ v: d.ID, msg: 'I stjerne er strømmen den <b>minste</b> (høy spenning – lav strøm).' }] }), num('Strøm i trekant:', d.ID, 'A', { tol: 0.001 })],
+    hints: ['Y = stjerne (høy spenning, lav strøm). Δ = trekant (lav spenning, høy strøm).', 'Effekten på skiltet er alltid <b>avgitt</b> effekt (mekanisk, på akslingen).', 'IP = kapslingsgrad (beskyttelse mot støv og vann).'],
+    solution: `${d.f} Hz · ${fmt(d.P2)} kW · ${d.n} r/min · ${d.IP} · Y: ${d.UY} V / ${fmt(d.IY)} A · Δ: ${d.UD} V / ${fmt(d.ID)} A` };
+};
+GEN['motor-regn'] = function (p) {
+  const d = motorData(p);
+  const Pin = SQ3 * d.UY * d.IY * d.cos, PinD = SQ3 * d.UD * d.ID * d.cos;
+  const eta = d.P2 * 1000 / Pin, etaD = d.P2 * 1000 / PinD;
+  const ns = synkronTurtall(d.n), s = (ns - d.n) / ns * 100;
+  return { title: p && p.title || 'Motorberegninger', body: motorSkilt(d) + '<p>Regn ut b) tilført effekt P<sub>inn</sub>, c) virkningsgraden og d) sakkingen.</p>',
+    fields: [num('b) P<sub>inn</sub> =', Pin, 'W', { tol: 0.025, accept: [PinD], traps: [{ v: d.UY * d.IY * d.cos, msg: 'Tre-fase: husk <b>√3</b>! P = √3 · U · I · cos φ.' }, { v: SQ3 * d.UY * d.IY, msg: 'Husk å gange med cos φ.' }] }),
+      num('c) η =', eta * 100, '%', { tol: 0.025, accept: [etaD * 100, eta, etaD], traps: [{ v: 100 / eta, msg: 'Snu brøken: η = P<sub>avgitt</sub> / P<sub>inn</sub> (svaret må være under 100 %).' }] }),
+      num('d) Sakking s =', s, '%', { tol: 0.03, accept: [s / 100] })],
+    hints: ['P<sub>inn</sub> = √3 · U · I · cos φ (bruk spenning og strøm fra <b>samme</b> kobling, f.eks. Y)', 'η = P<sub>avgitt</sub> / P<sub>inn</sub> · 100 %  (husk kW → W)', `Synkront turtall er nærmeste over ${d.n}: 3000, 1500, 1000 eller 750 r/min (50 Hz)`, 'Sakking s = (n<sub>s</sub> − n) / n<sub>s</sub> · 100 %'],
+    solution: `P<sub>inn</sub> = √3 · ${d.UY} · ${fmt(d.IY)} · ${fmt(d.cos)} = <b>${fmt(Pin, 0)} W</b><br>η = ${fmt(d.P2 * 1000, 0)} / ${fmt(Pin, 0)} = <b>${fmt(eta * 100, 1)} %</b><br>n<sub>s</sub> = ${ns} r/min, s = (${ns} − ${d.n}) / ${ns} · 100 = <b>${fmt(s, 2)} %</b>` };
+};
+GEN['motor-mc'] = function () {
+  const v = pick([
+    ['Hva betyr <b>Y</b> på merkeskiltet?', 'Stjernekobling', ['Trekantkobling', 'Jording', 'Ytelse']],
+    ['Hva betyr <b>Δ</b> på merkeskiltet?', 'Trekantkobling', ['Stjernekobling', 'Spenningsfall', 'Turtall']],
+    ['Effekten på merkeskiltet (kW) er …', 'avgitt mekanisk effekt på akslingen', ['tilført elektrisk effekt', 'tapene i motoren', 'effekt ved oppstart']],
+    ['Hva er synkront turtall for en 4-polet motor på 50 Hz?', '1500 r/min', ['3000 r/min', '1000 r/min', '1420 r/min']],
+    ['Hva er <b>sakking</b>?', 'Hvor mye rotoren henger etter det synkrone turtallet', ['Spenningsfallet i motoren', 'Tap i viklingene', 'Forskjellen mellom Y- og Δ-strøm']],
+    ['En motor er merket 400 V Y / 230 V Δ. Nettet er 400 V. Hvordan kobles den?', 'Stjerne (Y)', ['Trekant (Δ)', 'Begge deler', 'Den kan ikke kobles']],
+    ['Hva betyr <b>IP</b> 54?', 'Kapslingsgrad – beskyttelse mot støv og vann', ['Isolasjonsklasse', 'Innstilt strøm', 'Indre effekt']]
+  ]);
+  return { title: 'Motor', body: '', fields: [mcShuffle(v[0], v[1], v[2])], hints: ['Y = stjerne, Δ = trekant. Merkeeffekt = avgitt effekt.'], solution: `Riktig: <b>${v[1]}</b>` };
+};
+
+/* ---- Symboler og komponenter ---- */
+GEN['sym-mc'] = function (p) {
+  const pool = (p && p.pool) || (Math.random() < 0.5 ? SYM_INST : SYM_STYR);
+  const id = pick(pool);
+  const wrong = shuffle(pool.filter(x => x !== id)).slice(0, 3).map(x => SYM[x].navn);
+  return { title: 'Hvilket symbol er dette?', body: `<div class="symbig">${SYM[id].svg}</div>`, fields: [mcShuffle('Symbolet viser:', SYM[id].navn, wrong)], hints: ['Se på detaljene: antall streker, buer og om det er en sirkel.'], solution: `Det er <b>${SYM[id].navn}</b>.` };
+};
+GEN['sym-rev'] = function (p) {
+  const pool = (p && p.pool) || (Math.random() < 0.5 ? SYM_INST : SYM_STYR);
+  const id = pick(pool);
+  const others = shuffle(pool.filter(x => x !== id)).slice(0, 3);
+  const opts = shuffle([id].concat(others));
+  return { title: 'Finn riktig symbol', body: `Hvilket symbol er <b>${SYM[id].navn}</b>?`, fields: [mc('Velg symbol:', opts.map(o => `<span class="symopt">${SYM[o].svg}</span>`), opts.indexOf(id), { html: true })], hints: ['Tenk på hvordan komponenten ser ut eller fungerer.'], solution: `<div class="symbig">${SYM[id].svg}</div>` };
+};
+GEN['komp-mc'] = function () {
+  const v = pick([
+    ['Hva er hovedoppgaven til en <b>sikring/automatsikring</b>?', 'Beskytte kabelen mot overbelastning og kortslutning', ['Starte og stoppe motoren', 'Koble sammen ledere i skapet', 'Måle strømmen']],
+    ['Hva er hovedoppgaven til et <b>motorvern</b>?', 'Beskytte motoren mot overbelastning (bimetall som varmes opp)', ['Slå motoren av og på fra en bryter', 'Gi motoren høyere turtall', 'Beskytte mot jordfeil i stikkontakter']],
+    ['Hva er en <b>kontaktor</b>?', 'En elektrisk styrt bryter: en spole trekker inn kontaktene som kobler hovedstrømmen', ['Et vern mot overbelastning', 'En vanlig lysbryter', 'En type kabel']],
+    ['Hva brukes <b>rekkeklemmer</b> til?', 'Koblingspunkter i skapet der ledninger fra ulike kabler kobles sammen', ['Beskytte mot kortslutning', 'Styre motoren', 'Måle spenning']],
+    ['Hva gjør en <b>elektromotor</b>?', 'Gjør elektrisk energi om til mekanisk (roterende) energi', ['Gjør mekanisk energi om til elektrisk', 'Lagrer energi', 'Begrenser strømmen']],
+    ['Hva er en <b>impulsbryter (trykknapp)</b>?', 'En bryter som går tilbake av seg selv når du slipper den', ['En bryter som blir stående', 'Et vern', 'En lampe']],
+    ['Hvordan er en <b>nødstoppbryter</b> utført?', 'NC-kontakt som låser seg i utløst stilling (rød sopp på gul bunn)', ['NO-kontakt som fjærer tilbake', 'En vanlig lysbryter', 'En automatsikring']],
+    ['Hva er forskjellen på <b>hovedstrøm</b> og <b>styrestrøm</b>?', 'Hovedstrøm går til motoren (stor strøm). Styrestrøm styrer kontaktorspolen (liten strøm).', ['De er det samme', 'Styrestrøm går til motoren', 'Hovedstrøm er bare for lys']]
+  ]);
+  return { title: 'Komponenter og funksjon', body: '', fields: [mcShuffle(v[0], v[1], v[2])], hints: ['Tenk: Beskytter den? Kobler den? Styrer den?'], solution: `Riktig: <b>${v[1]}</b>` };
+};
+
+/* ---- Styring ---- */
+GEN['styr-mc'] = function () {
+  const v = pick([
+    ['Hva gjør <b>holdekontakten</b> (-Q1 13–14)?', 'Holder spolen inne etter at du slipper startknappen', ['Stopper motoren', 'Beskytter motoren', 'Tenner driftslampen']],
+    ['Hvordan kobles <b>flere stoppbrytere</b>?', 'I serie', ['I parallell', 'Med kontaktoren', 'Det går ikke']],
+    ['Hvordan kobles <b>flere startbrytere</b>?', 'I parallell', ['I serie', 'Etter spolen', 'Det går ikke']],
+    ['Hvordan kobles holdekontakten i forhold til startknappen?', 'Parallelt med startknappen', ['I serie med startknappen', 'I serie med stoppknappen', 'Etter spolen']],
+    ['Hvilke klemmer har motorvernets <b>brytekontakt (NC)</b>?', '95–96', ['97–98', '13–14', 'A1–A2']],
+    ['Hvilke klemmer har motorvernets <b>sluttekontakt (NO)</b> (brukes til «utløst»-lampe)?', '97–98', ['95–96', '11–12', '21–22']],
+    ['Hvilke klemmer har <b>kontaktorspolen</b>?', 'A1–A2', ['1–2', '13–14', '95–96']],
+    ['Hvilke klemmer er <b>hovedkontaktene</b> på kontaktoren?', '1–2, 3–4, 5–6', ['13–14', 'A1–A2', '95–96']],
+    ['Hvorfor er stoppbryteren en <b>NC</b>-kontakt?', 'Et brudd i ledningen stopper motoren – det er sikrest', ['Den er billigere', 'Den tåler mer strøm', 'Det har ingen betydning']],
+    ['Hva skjer når <b>motorvernet løser ut</b>?', '95–96 åpner, spolen mister strøm og motoren stopper', ['Motoren går fortere', 'Sikringen ryker', 'Ingenting']],
+    ['Hvilken rekkefølge har <b>hovedstrømmen</b> fra nettet til motoren?', 'Hovedvern → kontaktor → motorvern → motor', ['Kontaktor → hovedvern → motor → motorvern', 'Motorvern → motor → kontaktor', 'Motor → kontaktor → vern']],
+    ['Motor 2 skal bare kunne starte når motor 1 går. Hva gjør du?', 'Setter en NO-hjelpekontakt fra Q1 i serie i styrekretsen til Q2', ['Setter Q1 parallelt med S4', 'Kobler motorene i serie', 'Bruker samme motorvern']],
+    ['Lampen «Drift» styres av …', 'en NO-hjelpekontakt på Q1', ['en NC-hjelpekontakt på Q1', 'motorvernets 97–98', 'stoppknappen']],
+    ['Lampen «Klar til start» styres av …', 'en NC-hjelpekontakt på Q1 (lyser når motoren står)', ['en NO-hjelpekontakt på Q1', 'startknappen', 'motorvernets 97–98']],
+    ['Lampen «Motorvern utløst» styres av …', 'motorvernets NO-kontakt 97–98', ['motorvernets 95–96', 'Q1 13–14', 'S1']]
+  ]);
+  return { title: 'Styrestrøm', body: '', fields: [mcShuffle(v[0], v[1], v[2])], hints: ['Stopp i serie, start i parallell. Motorvern: 95–96 NC og 97–98 NO. Spole: A1–A2.'], solution: `Riktig: <b>${v[1]}</b>` };
+};
+GEN['styr-rekke'] = function () {
+  const v = pick([
+    { q: 'Sett komponentene i riktig rekkefølge i <b>styrestrømmen</b> fra L1 til L2 (start/stopp med holdekrets):', seq: ['-F3 styrestrømsvern', '-F2 motorvern 95–96 (NC)', '-S1 stopp (NC)', '-S2 start (NO) ∥ -Q1 13–14', '-Q1 spole A1–A2'] },
+    { q: 'Sett komponentene i riktig rekkefølge i <b>hovedstrømmen</b>:', seq: ['L1, L2, L3 (nettet)', '-F1 hovedstrømsvern', '-Q1 kontaktor (1–2, 3–4, 5–6)', '-F2 motorvern', '-M1 motor 3~'] }
+  ]);
+  return { title: 'Riktig rekkefølge', body: '', fields: [{ type: 'order', label: v.q, seq: v.seq }], hints: ['Vern kommer først, så det som styrer, og lasten (spole/motor) til slutt.'], solution: v.seq.map((s, i) => `${i + 1}. ${s}`).join('<br>') };
+};
+
+/* ===================== Tema-oversikt ===================== */
+const TOPICS = [
+  { id: 'enheter', navn: 'Enheter og prefikser', ikon: '📏', gens: ['enhet-mc', 'storrelse-mc', 'prefiks-mc', 'prefiks', 'prefiks'] },
+  { id: 'ohm', navn: 'Ohms lov', ikon: '🔺', gens: ['ohm-formel', 'ohm-U', 'ohm-I', 'ohm-R', 'ohm-mA'] },
+  { id: 'effekt', navn: 'Effekt', ikon: '💡', gens: ['eff-P', 'eff-I', 'eff-I2R', 'eff-U2R', 'eff-R'] },
+  { id: 'serie', navn: 'Seriekobling', ikon: '➖', gens: ['serie-full', 'serie-fraI', 'serie-delsp', 'krets-mc'] },
+  { id: 'parallell', navn: 'Parallellkobling', ikon: '🟰', gens: ['par-full', 'par-effekt', 'par-P1', 'krets-mc'] },
+  { id: 'resist', navn: 'Resistivitet', ikon: '🧵', gens: ['rho-mc', 'rho-R', 'rho-RL', 'rho-l', 'rho-A'] },
+  { id: 'spfall', navn: 'Spenningsfall', ikon: '📉', gens: ['sf-dU', 'sf-U2', 'sf-U1'] },
+  { id: 'kabel', navn: 'Kabelberegning', ikon: '🔌', gens: ['kab-IBIn', 'kab-metode', 'kab-tabell', 'kab-korr', 'kab-krav', 'kab-regel'] },
+  { id: 'motor', navn: 'Motor og merkeskilt', ikon: '⚙️', gens: ['motor-les', 'motor-regn', 'motor-mc'] },
+  { id: 'symbol', navn: 'Symboler og komponenter', ikon: '🔣', gens: ['sym-mc', 'sym-rev', 'komp-mc'] },
+  { id: 'styring', navn: 'Styrestrøm og hovedstrøm', ikon: '🎛️', gens: ['styr-mc', 'styr-mc', 'styr-rekke'] }
+];
+
+/* ===================== Oppgaver fra heftet (faste tall) ===================== */
+const HEFTET = [
+  ['Oppg. 8', () => GEN['ohm-U']({ R: 22, I: 10, title: 'Oppgave 8', body: 'Hvor stor spenning ligger det over en resistans på 22 Ω når det går 10 A gjennom den?' })],
+  ['Oppg. 9', () => GEN['ohm-I']({ U: 220, R: 44, title: 'Oppgave 9', body: 'Hvor stor strøm går det gjennom en resistans på 44 Ω når det ligger 220 V over den?' })],
+  ['Oppg. 10', () => GEN['ohm-R']({ U: 220, I: 2, title: 'Oppgave 10', body: 'Hvor stor resistansverdi har en motstand når det går 2 A gjennom den og spenningen over den er 220 V?' })],
+  ['Oppg. 11', () => GEN['ohm-U']({ R: 12, I: 3, title: 'Oppgave 11', body: 'Regn ut spenningen i kretsen: I = 3 A, R = 12 Ω.' })],
+  ['Oppg. 12', () => GEN['ohm-I']({ U: 12, R: 15, title: 'Oppgave 12', body: 'Regn ut strømmen: U = 12 V, R = 15 Ω.' })],
+  ['Oppg. 13', () => GEN['ohm-R']({ U: 12, I: 2.5, title: 'Oppgave 13', body: 'Regn ut motstanden: U = 12 V, I = 2,5 A.' })],
+  ['Oppg. 14', () => GEN['ohm-U']({ R: 30, I: 7.65, title: 'Oppgave 14', body: 'En varmeovn har en resistans på 30 Ω. Strømmen gjennom ovnen er 7,65 A. Hvor stor spenning er ovnen tilkoblet?' })],
+  ['Oppg. 15', () => GEN['ohm-U']({ R: 450, I: 5, title: 'Oppgave 15', body: 'Beregn spenningen i en elektrisk krets når strømmen er 5 A og resistansen er 450 Ω.' })],
+  ['Oppg. 16', () => GEN['ohm-mA']({ ImA: 180, R: 200, title: 'Oppgave 16', body: 'Hvor stor spenning må til for å drive en strøm på 180 mA gjennom en resistans på 200 Ω?' })],
+  ['Oppg. 17', () => GEN['serie-delsp']({ U1: 14, U2: 12, R1: 700, title: 'Oppgave 17' })],
+  ['Oppg. 18', () => GEN['serie-full']({ R: [5, 10], U: 30, title: 'Oppgave 18' })],
+  ['Oppg. 19', () => GEN['serie-full']({ R: [5, 10, 15], U: 60, title: 'Oppgave 19' })],
+  ['Oppg. 20', () => GEN['serie-fraI']({ R: [14, 27, 33], ImA: 45, title: 'Oppgave 20' })],
+  ['Oppg. 21', () => GEN['serie-full']({ R: [100, 220, 560], U: 230, title: 'Oppgave 21' })],
+  ['Oppg. 22', () => GEN['par-full']({ R: [5, 5], U: 60, title: 'Oppgave 22' })],
+  ['Oppg. 23', () => GEN['par-full']({ R: [5, 15], U: 40, title: 'Oppgave 23 (a–c)' })],
+  ['Oppg. 23d', () => GEN['par-P1']({ R: [5, 15], U: 40 })],
+  ['Oppg. 24', () => GEN['par-effekt']({ P: [500, 1500, 200], title: 'Oppgave 24' })],
+  ['Oppg. 25', () => GEN['par-full']({ R: [4, 6, 12], U: 230, title: 'Oppgave 25' })],
+  ['Oppg. 26', () => GEN['prefiks']({ t: pick([['40 kV', 'V', 40000, '× 1000', 40 / 1000], ['0,3 V', 'mV', 300, '× 1000', 0.0003], ['2300 Ω', 'kΩ', 2.3, '÷ 1000', 2300000], ['0,45 A', 'mA', 450, '× 1000', 0.00045], ['5 600 000 Ω', 'MΩ', 5.6, '÷ 1 000 000', 5.6e12]]) })],
+  ['Oppg. 28', () => GEN['rho-R']({ mat: 'Cu', l: 130, A: 6, title: 'Oppgave 28', body: 'Beregn resistansen i en kobberledning som er 130 m lang og har et tverrsnitt på 6 mm².' })],
+  ['Oppg. 29', () => GEN['rho-R']({ mat: 'Al', l: 80, A: 150, title: 'Oppgave 29', body: 'Beregn resistansen i en aluminiumsledning som er 80 m lang og har tverrsnitt på 150 mm².' })],
+  ['Oppg. 30', () => GEN['rho-l']({ R: 0.875, A: 1.5 })],
+  ['Oppg. 31', () => GEN['rho-A']({ l: 65, R: 0.455 })],
+  ['Oppg. 32', () => GEN['rho-RL']({ l: 50, A: 1.5, title: 'Oppgave 32', body: 'Regn ut resistansen i en kabel 2×1,5 mm² Cu som er 50 m lang (begge lederne, fram og tilbake).' })],
+  ['Oppg. 33', () => GEN['sf-dU']({ A: 1.5, l: 34, I: 4, title: 'Oppgave 33', body: 'En varmeovn er koblet til en kabel 2×1,5 mm² Cu som er 34 m lang, og strømmen i kabelen er 4 A. Regn ut spenningsfallet.' })],
+  ['Oppg. 34', () => GEN['sf-U2']({ A: 1.5, l: 29, I: 3.8, U1: 230, title: 'Oppgave 34 – lyskaster' })],
+  ['Oppg. 35', () => GEN['sf-U1']({ A: 1.5, l: 38, I: 13, U2: 224, title: 'Oppgave 35' })],
+  ['Oppg. 36', () => GEN['sf-U2']({ A: 2.5, l: 22, I: 12, U1: 48, title: 'Oppgave 36' })],
+  ['Oppg. 37', () => GEN['sf-U2']({ A: 1.5, l: 34, I: 12, U1: 220, title: 'Oppgave 37' })],
+  ['Oppg. 38', () => GEN['sf-U1']({ A: 6, l: 34, I: 28, U2: 219, ktype: 'PFSP', title: 'Oppgave 38' })],
+  ['Oppg. 46', () => GEN['motor-regn']({ P2: 1.5, n: 1420, cos: 0.79, UY: 400, UD: 230, IY: 3.7, ID: 6.4, f: 50, IP: 'IP 34', typ: 'MT90124-4', hk: 2, cls: 'Class B', title: 'Oppgave 46 b–d' })],
+  ['Oppg. 47', () => GEN['motor-regn']({ P2: 37, n: 2910, cos: 0.92, UY: 380, UD: 220, IY: 67, ID: 116, f: 50, IP: 'IP 54', typ: 'ASEA MBRF 21', hk: 50, cls: 'Class E', title: 'Oppgave 47 (ASEA)' })]
+];
+/* Kabelscenarier fra heftet: antar bolig og vern med I2 = 1,3·In */
+const KABEL_HEFTET = [
+  { navn: 'Oppg. 39 (kurs 10)', P: 5500, U: 230, metode: 'C', temp: 35, nk: 3, mat: 'Al', len: 40, bolig: true, k: 1.3, tekst: 'Kurs 10 er 40 m forlagt etter metode C, 5500 W, 230 V, 35 °C, ligger ved siden av 2 andre kabler, aluminium.' },
+  { navn: 'Oppg. 40 (kurs 11)', P: 3800, U: 230, metode: 'A1', temp: 30, nk: 2, mat: 'Cu', len: 50, bolig: true, k: 1.3, tekst: 'Kurs 11 er 50 m forlagt etter metode A1, 3800 W, 230 V, 30 °C, ligger ved siden av 1 annen kabel, kobber.' },
+  { navn: 'Oppg. 41 (kurs 12)', P: 5000, U: 230, metode: 'C', temp: 20, nk: 1, mat: 'Cu', len: 35, bolig: true, k: 1.3, tekst: 'Kurs 12 er 35 m forlagt etter metode C, 5000 W, 230 V, 20 °C, kobber.' },
+  { navn: 'Oppg. 42 (kurs 13)', P: 6000, U: 230, metode: 'D1', temp: 40, nk: 2, mat: 'Cu', len: 15, bolig: true, k: 1.3, tekst: 'Kurs 13 er 15 m forlagt etter metode D1, 6000 W, 230 V, 40 °C, ligger ved siden av 1 annen kabel, kobber.' },
+  { navn: 'Oppg. 43 (kurs 14)', P: 7200, U: 230, metode: 'C', temp: 30, nk: 1, mat: 'Al', len: 55, bolig: true, k: 1.3, tekst: 'Kurs 14 er 55 m forlagt etter metode C, 7200 W, 230 V, 30 °C, aluminium.' },
+  { navn: 'Kunde-oppgaven (s. 6)', P: 3400, U: 230, metode: 'A2', temp: 35, nk: 3, mat: 'Cu', len: 0, bolig: true, k: 1.3, tekst: 'Utstyr 1800 W + 600 W + 1000 W. Kabel i rør i isolert vegg sammen med 2 andre kurser. 35 °C.' }
+];
+function kabelScenario() {
+  for (let i = 0; i < 50; i++) {
+    const bolig = Math.random() < 0.7;
+    const sc = { P: pick([1800, 2400, 3000, 3400, 3800, 4200, 5000, 5500, 6000]), U: 230, metode: pick(['A1', 'A2', 'A2', 'B2', 'C', 'C']), temp: pick([20, 25, 30, 30, 35, 40]), nk: pick([1, 1, 2, 3]), mat: Math.random() < 0.85 ? 'Cu' : 'Al', len: pick([15, 20, 25, 30, 40, 50]), bolig, k: bolig ? pick([1.3, 1.3, 1.39]) : 1.45 };
+    const ord = sc.nk === 1 ? 'alene' : (sc.nk === 2 ? 'ved siden av 1 annen kabel' : `ved siden av ${sc.nk - 1} andre kabler`);
+    sc.tekst = `${bolig ? 'Bolig' : 'Næringsbygg'}. Kursen skal forsyne <b>${sc.P} W</b> på 230 V. Kabelen (${MATNAVN[sc.mat]}) er <b>${sc.len} m</b> og forlegges slik: <b>${METODE_TEKST[sc.metode].toLowerCase()}</b>, ${ord}. Omgivelsestemperatur <b>${sc.temp} °C</b>. Vernet har I₂ = ${fmt(sc.k)} · I<sub>n</sub>.`;
+    const l = kabelLos(sc);
+    if (l.svar && l.svar.A <= 16) return sc;
+  }
+  return KABEL_HEFTET[1];
+}
+
+/* ===================== Huskekort ===================== */
+const KORT = {
+  formler: [
+    ['Ohms lov (grunnformel)', 'U = R · I'], ['Finn strømmen I', 'I = U / R'], ['Finn resistansen R', 'R = U / I'],
+    ['Effekt fra U og I', 'P = U · I'], ['Strøm fra P og U', 'I = P / U'], ['Effekt fra I og R', 'P = I² · R'], ['Effekt fra U og R', 'P = U² / R'],
+    ['Total resistans i serie', 'R<sub>tot</sub> = R1 + R2 + R3'], ['Total resistans, to i parallell', 'R<sub>tot</sub> = (R1 · R2) / (R1 + R2)'], ['Total resistans, flere i parallell', '1/R<sub>tot</sub> = 1/R1 + 1/R2 + 1/R3'],
+    ['Hva er likt i en seriekobling?', 'Strømmen'], ['Hva er likt i en parallellkobling?', 'Spenningen'],
+    ['Resistans i én ledning', 'R = ρ · l / A'], ['Resistans i kabel, fram og tilbake', 'R<sub>L</sub> = ρ · l · 2 / A'], ['Spenningsfall', 'ΔU = I · R<sub>L</sub>'], ['Spenningsfall i prosent', 'ΔU% = ΔU / U · 100'],
+    ['Spenning ved lasten', 'U2 = U1 − ΔU'], ['Belastningsstrøm for en kurs', 'I<sub>B</sub> = P / U'], ['Korrigert strømføringsevne', 'I<sub>z</sub> = I<sub>z,tabell</sub> · k<sub>t</sub> · k<sub>g</sub>'],
+    ['Krav 1 – bolig, ≤ 4 mm²', 'I<sub>B</sub> ≤ I<sub>n</sub>'], ['Krav 2 – bolig, ≤ 4 mm²', 'I₂ ≤ I<sub>z</sub>'], ['Krav 1 – bedrift (eller ≥ 6 mm² i bolig)', 'I<sub>n</sub> ≤ I<sub>z</sub>'], ['Krav 2 – bedrift (eller ≥ 6 mm² i bolig)', 'I₂ ≤ 1,45 · I<sub>z</sub>'],
+    ['Hva er I₂?', 'Strømmen som får vernet til å løse ut innen 1 time. I₂ = faktor · I<sub>n</sub>'],
+    ['Tilført effekt, 3-fase motor', 'P<sub>inn</sub> = √3 · U · I · cos φ'], ['Virkningsgrad', 'η = P<sub>avgitt</sub> / P<sub>inn</sub> · 100 %'], ['Sakking', 's = (n<sub>s</sub> − n) / n<sub>s</sub> · 100 %'], ['Synkront turtall ved 50 Hz', '2 poler: 3000 · 4 poler: 1500 · 6 poler: 1000 r/min']
+  ],
+  tall: [
+    ['ρ for kobber', '0,0175 Ω·mm²/m'], ['ρ for aluminium', 'ca. 0,028 Ω·mm²/m'],
+    ['I<sub>z</sub> 1,5 mm² Cu (A1 / A2 / C)', '14,5 / 14 / 19,5 A'], ['I<sub>z</sub> 2,5 mm² Cu (A1 / A2 / C)', '19,5 / 18,5 / 27 A'], ['I<sub>z</sub> 4 mm² Cu (A1 / A2 / C)', '26 / 25 / 36 A'], ['I<sub>z</sub> 6 mm² Cu (A1 / A2 / C)', '34 / 32 / 46 A'], ['I<sub>z</sub> 10 mm² Cu (A1 / A2 / C)', '46 / 43 / 63 A'],
+    ['Temperaturfaktor k<sub>t</sub>: 20 / 25 / 30 °C', '1,12 / 1,06 / 1,00'], ['Temperaturfaktor k<sub>t</sub>: 35 / 40 / 45 °C', '0,94 / 0,87 / 0,79'], ['Faktor antall kabler k<sub>g</sub>: 1 / 2 / 3 / 4', '1,00 / 0,80 / 0,70 / 0,65'],
+    ['Vanlige vernstørrelser', '6 – 10 – 13 – 16 – 20 – 25 – 32 – 40 – 50 – 63 A'], ['Maks vern 1,5 mm² i bolig', '10 A (A1/A2), ellers 13 A'], ['Maks vern 2,5 mm² i bolig', '16 A – aldri høyere!'], ['Maks vern 4 mm² i bolig', '20 A (A1/A2), ellers 25 A'],
+    ['I₂-faktor: vanlig automat / boligautomat (Kuben)', '1,45 / 1,3 eller 1,39'], ['Grense spenningsfall vi bruker', '4 %'],
+    ['Metode A1', METODE_TEKST.A1], ['Metode A2', METODE_TEKST.A2], ['Metode B1 / B2', 'I rør på vegg (B1 enkeltledere, B2 kabel)'], ['Metode C', METODE_TEKST.C], ['Metode D1 / D2', 'I jord (D1 i rør, D2 direkte)']
+  ],
+  styring: [
+    ['Motorvern NC-kontakt (stopper motoren)', '95–96'], ['Motorvern NO-kontakt (utløst-lampe)', '97–98'], ['Kontaktorspole', 'A1–A2'], ['Kontaktor hovedkontakter', '1–2, 3–4, 5–6'], ['Hjelpekontakt NO (holdekontakt)', '13–14'], ['Stoppbryter (NC) klemmer', '11–12'],
+    ['Flere stoppbrytere kobles …', 'i serie'], ['Flere startbrytere kobles …', 'i parallell'], ['Holdekontakten kobles …', 'parallelt med startknappen'],
+    ['Rekkefølge hovedstrøm', 'Hovedvern -F1 → kontaktor -Q1 → motorvern -F2 → motor -M1'], ['Rekkefølge styrestrøm', '-F3 → motorvern 95–96 → stopp (NC) → start (NO) ∥ holdekontakt → spole A1–A2'],
+    ['M2 kun når M1 går', 'NO-hjelpekontakt fra Q1 i serie i styrekretsen til Q2'], ['«Drift»-lampe', 'NO-hjelpekontakt på Q1'], ['«Klar til start»-lampe', 'NC-hjelpekontakt på Q1'], ['«Motorvern utløst»-lampe', 'Motorvern 97–98']
+  ]
+};
+KORT.symboler = SYM_INST.concat(SYM_STYR).map(id => [`<div class="symbig">${SYM[id].svg}</div>`, SYM[id].navn]);
+
+if (typeof module !== 'undefined') module.exports = { GEN, TOPICS, HEFTET, KABEL_HEFTET, kabelLos, kabelSjekk, kabelScenario, fmt, parseNum, close, SYM, KORT, ladderSvg, KRETS, hovedSvg, ladderEval, velgVern };
+
+/* ===================== SYMBOLMESTER ===================== */
+const SLS = 'elektro-vg1-symboler-v1';
+let G = { s: {}, runde: 0, laert: false, best: 0 };
+try { const raw = localStorage.getItem(SLS); if (raw) G = Object.assign(G, JSON.parse(raw)); } catch (e) { }
+function gsave() { try { localStorage.setItem(SLS, JSON.stringify(G)); } catch (e) { } }
+const ALLE = SYM_INST.concat(SYM_STYR);
+const KAT = id => SYM_INST.indexOf(id) >= 0 ? 'Installasjon (enlinjeskjema)' : 'Styrestrøm / hovedstrøm (flerlinjeskjema)';
+function st(id) { return G.s[id] || (G.s[id] = { ok: 0, sistRunde: -1, feil: 0, sett: 0 }); }
+const MESTRET = 2;
+function erMestret(id) { return st(id).ok >= MESTRET; }
+function antMestret() { return ALLE.filter(erMestret).length; }
+
+/* Kjennetegn – sjekkliste for hvert symbol */
+const SJEKK = {
+  automatsikring: ['Vannrett linje', 'Rektangel på linjen', 'Skrå strek opp gjennom rektangelet, med et lite hakk på toppen'],
+  koblingsboks: ['Liten sirkel på linjen', 'Linjen fortsetter på begge sider', 'Strek rett ned fra sirkelen'],
+  lampepunkt: ['Vannrett linje', 'Et stort kryss (X) midt på linjen'],
+  stikk: ['Linje inn fra venstre', 'Loddrett strek (jord) på enden av linjen', 'Bue (halvsirkel) som åpner seg mot høyre'],
+  dobbelstikk: ['Samme som stikkontakt: linje, loddrett strek og bue', 'Tallet 2 skrevet ved siden av'],
+  enpolt: ['Liten sirkel', 'Én arm skrått opp mot høyre', '<b>Én</b> tverrstrek på enden av armen'],
+  topolt: ['Liten sirkel', 'Én arm skrått opp mot høyre', '<b>To</b> tverrstreker på enden av armen'],
+  veksel: ['Liten sirkel', 'Rett linje gjennom: arm opp til høyre <b>og</b> ned til venstre', 'Én tverrstrek i hver ende'],
+  krone: ['Liten sirkel', 'To armer opp i <b>V-form</b>', 'Én tverrstrek på hver arm'],
+  tooggen: ['Liten sirkel', 'To armer opp i V-form', '<b>To</b> tverrstreker på den ene armen, <b>én</b> på den andre'],
+  no: ['Loddrett linje med et brudd', 'Kniven står skrått ut og <b>rører ikke</b> den øverste linjen (åpen)'],
+  nc: ['Loddrett linje', 'Liten vannrett strek øverst til høyre', 'Kniven går <b>forbi streken</b> (lukket)'],
+  impNO: ['NO-kontakt (åpen kniv)', 'Stiplet linje ut til venstre fra kniven', 'Trykknapp: en liten firkantklamme ⊏ på enden'],
+  impNC: ['NC-kontakt (kniv forbi tverrstreken)', 'Stiplet linje ut til venstre', 'Trykknapp: firkantklamme ⊏ på enden'],
+  nodstopp: ['NC-kontakt', 'Stiplet linje ut til venstre', '<b>Sopp-hode</b> (halvsirkel) på enden'],
+  spole: ['Loddrett linje', 'Rektangel midt på', 'A1 over og A2 under'],
+  kontaktor: ['Tre NO-kontakter ved siden av hverandre', 'Stiplet linje som binder knivene sammen', 'Et lite rektangel (spolen) på enden av den stiplede linjen'],
+  motorvern: ['Tre loddrette linjer', 'Et termisk «hakk» (bimetall) i hver linje', 'Stiplet ramme rundt alle tre'],
+  motor: ['Sirkel', '<b>M</b> inni', '<b>3~</b> under M'],
+  signallampe: ['Loddrett linje inn og ut', 'Sirkel', 'Kryss (X) inni sirkelen'],
+  automatFler: ['To kontakter ved siden av hverandre (2-polet)', 'Stiplet linje som binder dem sammen', 'Utløsersymbol ved siden av (termisk hakk + bue)']
+};
+const FAMILIER = [
+  { navn: 'Bryterfamilien', ids: ['enpolt', 'topolt', 'veksel', 'krone', 'tooggen'], regel: 'Alle har en <b>liten sirkel</b> med arm(er).<br>• Tell <b>tverrstrekene</b>: 1 = enpolt, 2 = topolt.<br>• Arm til <b>begge sider</b> (rett gjennom) = vekselvender.<br>• To armer i <b>V</b> = kronevender. V med 2 + 1 streker = 2+1 bryter.' },
+  { navn: 'Punkter på linjen', ids: ['lampepunkt', 'koblingsboks', 'automatsikring', 'stikk', 'dobbelstikk'], regel: 'Disse sitter <b>på en linje</b> (kabelen).<br>• <b>X</b> på linjen = lampepunkt.<br>• Liten sirkel med strek ned = koblingsboks (ingen arm – ikke en bryter!).<br>• <b>Bue</b> = stikkontakt. Med «2» = dobbel.' },
+  { navn: 'Kontakter og knapper', ids: ['no', 'nc', 'impNO', 'impNC', 'nodstopp'], regel: '• <b>NO</b> (normalt åpen): kniven står ut og rører ikke.<br>• <b>NC</b> (normalt lukket): kniven går forbi en liten tverrstrek.<br>• Stiplet linje + <b>⊏</b> = trykknapp (impulsbryter). START er NO, STOPP er NC.<br>• Stiplet linje + <b>sopp</b> = nødstopp (alltid NC).' },
+  { navn: 'Motorkursen', ids: ['spole', 'kontaktor', 'motorvern', 'motor', 'signallampe', 'automatFler'], regel: '• <b>Rektangel</b> = spole (A1–A2). Kontaktor = spole + tre hovedkontakter bundet med stiplet linje.<br>• <b>Hakk-form</b> i linjene = termisk (motorvern).<br>• <b>Sirkel med M 3~</b> = motor. <b>Sirkel med X</b> = signallampe.' }
+];
+const FORVEKSLING = [['enpolt', 'topolt', 'Tell tverrstrekene: 1 eller 2.'], ['veksel', 'krone', 'Rett gjennom sirkelen, eller V-form?'], ['krone', 'tooggen', 'Like mange streker på hver arm, eller 2 + 1?'], ['no', 'nc', 'NC har en liten tverrstrek som kniven går forbi.'], ['impNC', 'nodstopp', 'Trykknapp ⊏ eller sopp-hode?'], ['lampepunkt', 'signallampe', 'X rett på linjen, eller X inni en sirkel?'], ['koblingsboks', 'enpolt', 'Koblingsboks har ingen arm – bare en strek rett ned.']];
+
+const gm = () => document.getElementById('main');
+function ghead(t, tilbake) { return `<div class="sidehode">${tilbake ? '<button class="lnk tilb">← Tilbake</button>' : '<a class="lnk" href="index.html">← Til øvingssiden</a>'}<h1>${t}</h1></div>`; }
+function bindTilb(m) { const b = m.querySelector('.tilb'); if (b) b.addEventListener('click', hjem); }
+function stor(id) { return `<div class="symbig">${SYM[id].svg}</div>`; }
+
+function hjem() {
+  window.scrollTo(0, 0);
+  const n = antMestret();
+  const m = gm();
+  m.innerHTML = `<section class="hero"><h1>✏️ Symbolmester</h1><p>Mål: kunne <b>tegne</b> alle ${ALLE.length} symbolene fra hukommelsen – akkurat som på prøven.</p>
+  <div class="ring"><div class="ringtall"><b>${n}</b> / ${ALLE.length}</div><div class="ringtxt">symboler mestret</div></div>${mestBar(n / ALLE.length)}</section>
+  <div class="gmeny">
+   <button class="gk ${G.laert ? 'ferdig' : 'naa'}" data-v="laer"><span class="gi">${G.laert ? '✅' : '1️⃣'}</span><span><b>Lær familiene</b><br><span class="muted">5 min – reglene som gjør det lett. Gjør dette først.</span></span></button>
+   <button class="gk ${G.laert ? 'naa' : ''}" data-v="tegn"><span class="gi">✏️</span><span><b>Tegn-runde</b><br><span class="muted">ca. 10 min – tegn på papir, sjekk fasiten. Det viktigste!</span></span></button>
+   <button class="gk" data-v="lyn"><span class="gi">⚡</span><span><b>Lynrunde</b> <span class="muted">(oppvarming)</span><br><span class="muted">60 sekunder – hvor mange klarer du? Rekord: ${G.best}</span></span></button>
+   <button class="gk" data-v="alle"><span class="gi">📋</span><span><b>Alle symbolene</b><br><span class="muted">Se hvilke du har mestret</span></span></button>
+  </div>
+  <section class="tipsboks"><h2>Slik gjør du det</h2><ul><li>📄 Ha <b>papir og blyant</b> klart.</li><li>🔁 Et symbol er mestret når du har tegnet det riktig i <b>to forskjellige runder</b>.</li><li>⏸️ Ta en tegn-runde nå, en ny om noen timer, og en i morgen. Pausene gjør at du husker bedre.</li><li>✋ Vær ærlig med deg selv: er ett punkt på sjekklisten feil, trykk «Ikke helt».</li></ul></section>
+  <p class="fot muted">Runder fullført: ${G.runde} · <button class="lnk nullst">Nullstill</button></p>`;
+  m.querySelectorAll('.gk').forEach(b => b.addEventListener('click', () => ({ laer, tegn: tegnRunde, lyn: lynrunde, alle: oversikt })[b.dataset.v]()));
+  m.querySelector('.nullst').addEventListener('click', () => { if (confirm('Slette fremgangen i symbolspillet?')) { G = { s: {}, runde: 0, laert: false, best: 0 }; gsave(); hjem(); } });
+}
+
+/* ---- Lær familiene ---- */
+function laer() {
+  window.scrollTo(0, 0);
+  const m = gm();
+  m.innerHTML = ghead('Lær familiene', true) + `<p>Du trenger ikke pugge ${ALLE.length} bilder. Symbolene hører til <b>fire familier</b> med enkle regler. Les regelen, se på symbolene, og legg merke til hva som skiller dem.</p>` +
+    FAMILIER.map(f => `<div class="laer fam"><h2>${f.navn}</h2><div class="regel">${f.regel}</div><div class="symgrid">${f.ids.map(id => `<div class="symcell">${SYM[id].svg}<span>${SYM[id].navn}</span></div>`).join('')}</div></div>`).join('') +
+    `<div class="laer"><h2>⚠️ Disse er lette å blande</h2>${FORVEKSLING.map(([a, b, t]) => `<div class="par"><div class="symcell">${SYM[a].svg}<span>${SYM[a].navn}</span></div><div class="symcell">${SYM[b].svg}<span>${SYM[b].navn}</span></div><p class="partxt">👉 ${t}</p></div>`).join('')}</div>
+    <button class="btn pri stor start">Jeg har lest – start første tegn-runde ✏️</button>`;
+  bindTilb(m);
+  m.querySelector('.start').addEventListener('click', () => { G.laert = true; gsave(); tegnRunde(); });
+}
+
+/* ---- Tegn-runde ---- */
+function velgRunde(n) {
+  const r = G.runde;
+  const vekt = id => { const s = st(id); if (erMestret(id)) return 0.15; if (s.sistRunde === r) return 0; return 1 + s.feil * 0.5 + (s.ok === 1 ? 0.8 : 0) + (s.sett === 0 ? 0.6 : 0); };
+  const ikkeM = ALLE.filter(id => !erMestret(id));
+  const kand = shuffle(ALLE).map(id => ({ id, v: vekt(id) * (0.6 + Math.random() * 0.8) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  let valgt = kand.slice(0, n).map(x => x.id);
+  if (ikkeM.length === 0) valgt = shuffle(ALLE).slice(0, n);
+  return valgt;
+}
+function tegnRunde() {
+  window.scrollTo(0, 0);
+  const rundeNr = G.runde;
+  let ko = velgRunde(14);
+  const total = ko.length;
+  let idx = 0, rett = 0, paRad = 0, bestRad = 0;
+  const bommet = [], nyMestret = [];
+  const m = gm();
+  m.innerHTML = ghead('Tegn-runde', true) + `<div class="framdrift"><div class="fbar"><span></span></div><span class="ftxt"></span></div><div class="tr"></div>`;
+  bindTilb(m);
+  const omr = m.querySelector('.tr');
+  function neste() {
+    window.scrollTo(0, 0);
+    m.querySelector('.fbar span').style.width = (Math.min(idx, total) / total * 100) + '%';
+    m.querySelector('.ftxt').textContent = idx < total ? `${idx + 1} av ${total}` : (idx < ko.length ? 'Ekstrarunde' : 'Ferdig');
+    if (idx >= ko.length) return slutt();
+    const id = ko[idx];
+    omr.innerHTML = `<div class="kort tegnkort"><div class="kat">${KAT(id)}</div><div class="kfront">${SYM[id].navn}</div><p class="muted">Tegn symbolet på papiret ditt.</p>${paRad >= 2 ? `<div class="rad">🔥 ${paRad} på rad</div>` : ''}</div><button class="btn pri stor visf">Jeg har tegnet – vis fasit</button>`;
+    omr.querySelector('.visf').addEventListener('click', () => fasit(id));
+  }
+  function fasit(id) {
+    omr.innerHTML = `<div class="kort tegnkort"><div class="kfront">${SYM[id].navn}</div>${stor(id)}<div class="sjekk"><b>Sjekk tegningen din:</b><ul>${SJEKK[id].map(s => `<li>☐ ${s}</li>`).join('')}</ul></div></div><div class="kknapper"><button class="btn nei">✗ Ikke helt</button><button class="btn ja">✓ Alt riktig</button></div>`;
+    omr.querySelector('.ja').addEventListener('click', () => svar(id, true));
+    omr.querySelector('.nei').addEventListener('click', () => svar(id, false));
+  }
+  function svar(id, ok) {
+    const s = st(id); s.sett++;
+    if (ok) {
+      rett++; paRad++; bestRad = Math.max(bestRad, paRad);
+      if (s.sistRunde !== rundeNr) { const var_ = erMestret(id); s.ok++; s.sistRunde = rundeNr; if (!var_ && erMestret(id)) nyMestret.push(id); }
+    } else {
+      paRad = 0; s.feil++;
+      if (s.ok > 0) s.ok--;
+      s.sistRunde = rundeNr;
+      if (bommet.indexOf(id) < 0) { bommet.push(id); ko.push(id); }
+    }
+    gsave();
+    idx++;
+    if (ok) { flash(pick(['Bra! ✅', 'Riktig! 💪', 'Sånn ja! ⭐', 'Perfekt! 👏'])); }
+    neste();
+  }
+  function slutt() {
+    G.runde++; gsave();
+    const n = antMestret();
+    omr.innerHTML = `<div class="oppg ferdigokt"><div class="stor">${n === ALLE.length ? '🏆' : '🎉'}</div><h2>Runden er ferdig!</h2><p><b>${n} av ${ALLE.length}</b> symboler mestret.</p>${mestBar(n / ALLE.length)}
+      ${nyMestret.length ? `<p>Nye mestret i denne runden: <b>${nyMestret.map(i => SYM[i].navn).join(', ')}</b> 🌟</p>` : ''}
+      ${bestRad >= 3 ? `<p>Lengste rekke: 🔥 ${bestRad} på rad</p>` : ''}
+      ${bommet.length ? `<h3>Se ekstra godt på disse:</h3><div class="symgrid">${bommet.map(i => `<div class="symcell">${SYM[i].svg}<span>${SYM[i].navn}</span></div>`).join('')}</div>` : '<p>Ingen bom i denne runden! 👏</p>'}
+      <p class="muted">${n === ALLE.length ? 'Du kan alle symbolene! Ta en runde i morgen også for å holde dem friske.' : 'Ta en pause og kom tilbake om en stund – da sitter symbolene bedre. Hvert symbol kan bare telle én gang per runde – derfor trengs flere runder for å mestre alle.'}</p>
+      <button class="btn pri ny">Ny tegn-runde</button><button class="btn hj">Til start</button></div>`;
+    omr.querySelector('.ny').addEventListener('click', tegnRunde);
+    omr.querySelector('.hj').addEventListener('click', hjem);
+  }
+  neste();
+}
+
+/* ---- Lynrunde ---- */
+function lynrunde() {
+  window.scrollTo(0, 0);
+  const m = gm();
+  m.innerHTML = ghead('⚡ Lynrunde', true) + `<div class="lynhode"><span class="tid">60</span><span class="poeng">0 poeng</span></div><div class="lo"><div class="oppg"><p>Et symbol dukker opp – trykk riktig navn så fort du kan. Feil svar koster 2 sekunder.</p><p class="muted">Dette er oppvarming. Det er tegn-runden som gjør at du lærer å tegne dem.</p><button class="btn pri stor go">Start!</button></div></div>`;
+  bindTilb(m);
+  const lo = m.querySelector('.lo');
+  m.querySelector('.go').addEventListener('click', () => {
+    let tid = 60, poeng = 0, sist = null, slutt = false;
+    const tEl = m.querySelector('.tid'), pEl = m.querySelector('.poeng');
+    const feil = [];
+    const iv = setInterval(() => { if (!document.body.contains(tEl)) { clearInterval(iv); return; } tid--; tEl.textContent = Math.max(0, tid); if (tid <= 0) ferdig(); }, 1000);
+    function ny() {
+      if (slutt) return;
+      let id; do { id = pick(ALLE); } while (id === sist); sist = id;
+      const pool = SYM_INST.indexOf(id) >= 0 ? SYM_INST : SYM_STYR;
+      const opts = shuffle([id].concat(shuffle(pool.filter(x => x !== id)).slice(0, 3)));
+      lo.innerHTML = `${stor(id)}<div class="mcopts lyn">${opts.map(o => `<button class="mco" data-o="${o}">${SYM[o].navn}</button>`).join('')}</div>`;
+      lo.querySelectorAll('.mco').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.o === id) { poeng++; pEl.textContent = poeng + ' poeng'; b.classList.add('riktig'); setTimeout(ny, 180); }
+        else { tid = Math.max(0, tid - 2); tEl.textContent = tid; b.classList.add('feil'); lo.querySelector(`[data-o="${id}"]`).classList.add('riktig'); if (feil.indexOf(id) < 0) feil.push(id); lo.querySelectorAll('.mco').forEach(x => x.disabled = true); setTimeout(ny, 1100); }
+      }));
+    }
+    function ferdig() {
+      if (slutt) return; slutt = true; clearInterval(iv);
+      const rekord = poeng > G.best; if (rekord) { G.best = poeng; gsave(); }
+      lo.innerHTML = `<div class="oppg ferdigokt"><div class="stor">${rekord ? '🏆' : '⚡'}</div><h2>${poeng} poeng</h2><p>${rekord ? 'Ny rekord!' : `Rekorden din er ${G.best}.`}</p>${feil.length ? `<h3>Bommet på:</h3><div class="symgrid">${feil.map(i => `<div class="symcell">${SYM[i].svg}<span>${SYM[i].navn}</span></div>`).join('')}</div>` : ''}<button class="btn pri tegn">Nå: tegn-runde ✏️</button><button class="btn igjen">Prøv igjen</button></div>`;
+      lo.querySelector('.tegn').addEventListener('click', tegnRunde);
+      lo.querySelector('.igjen').addEventListener('click', lynrunde);
+    }
+    ny();
+  });
+}
+
+/* ---- Oversikt ---- */
+function oversikt() {
+  window.scrollTo(0, 0);
+  const m = gm();
+  const celle = id => { const s = st(id); const merke = erMestret(id) ? '✅' : s.ok > 0 ? '🟡 1/2' : s.sett ? '🔴' : '⚪'; return `<div class="symcell ${erMestret(id) ? 'mest' : ''}">${SYM[id].svg}<span>${SYM[id].navn}</span><span class="merke">${merke}</span></div>`; };
+  m.innerHTML = ghead('Alle symbolene', true) + `<p class="muted">✅ mestret · 🟡 riktig én gang · 🔴 øv mer · ⚪ ikke prøvd</p><h2>Installasjon (enlinjeskjema)</h2><div class="symgrid">${SYM_INST.map(celle).join('')}</div><h2>Styrestrøm / hovedstrøm (flerlinjeskjema)</h2><div class="symgrid">${SYM_STYR.map(celle).join('')}</div><button class="btn pri stor tr">Start tegn-runde ✏️</button>`;
+  bindTilb(m);
+  m.querySelector('.tr').addEventListener('click', tegnRunde);
+}
+
+function flash(t) {
+  let f = document.getElementById('flash'); if (!f) { f = document.createElement('div'); f.id = 'flash'; document.body.appendChild(f); }
+  f.innerHTML = t; f.classList.add('vis'); clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove('vis'), 1200);
+}
+function mestBar(v) { const p = Math.round(v * 100); return `<div class="mbar"><span style="width:${p}%" class="${p >= 75 ? 'hoy' : p >= 40 ? 'mid' : 'lav'}"></span></div>`; }
+document.addEventListener('DOMContentLoaded', hjem);
+
+</script>
+</body>
+</html>

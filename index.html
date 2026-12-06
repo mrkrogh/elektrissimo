@@ -212,11 +212,34 @@ li.ferdig .oktknapp{opacity:.7}
 @media(max-width:480px){body{font-size:16px}.formel{font-size:24px}.inp input{width:8em}h1{font-size:1.35rem}}
 .okthode .lnk{align-self:flex-start}
 .mrad{display:flex;align-items:center;gap:10px;margin:4px 0 8px}.mrad .mbar{max-width:220px}
+/* Symbolmester */
+.ring{display:flex;align-items:baseline;gap:10px;margin:8px 0}
+.ringtall{font-size:34px}.ringtall b{font-size:44px}
+.ringtxt{font-size:16px;opacity:.9}
+.hero .mbar{background:rgba(255,255,255,.3)}
+.gmeny{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.gk{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.gk.naa{border:2px solid var(--pri);background:#eef3ff}
+.gk .gi{font-size:30px}
+.fam{margin:12px 0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;border-top:1px dashed var(--line);padding-top:10px}
+.partxt{grid-column:1/3;margin:0;font-weight:600}
+.tegnkort .kat{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tegnkort .kfront{font-size:26px}
+.tegnkort .rad{color:#c2410c;font-weight:700}
+.sjekk{text-align:left;background:#f6f8fc;border-radius:10px;padding:10px 12px}
+.sjekk ul{list-style:none;padding:0;margin:6px 0 0}.sjekk li{margin:5px 0}
+.lynhode{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:20px;position:sticky;top:52px;z-index:5}
+.lynhode .tid::before{content:"⏱ "}
+.mcopts.lyn .mco{flex:1 1 100%}
+.symcell .merke{display:block;font-size:13px;margin-top:2px}
+.symcell.mest{background:#eaf7ee}
+.ferdigokt .btn{margin-top:8px;width:100%}
 
 </style>
 </head>
 <body>
-<header class="top"><a href="#/">⚡ Elektro VG1</a><span class="sp"></span><a class="hlink" href="#/kort">Huskekort</a><a class="hlink" href="#/formler">Formler</a></header>
+<header class="top"><a href="#/">⚡ Elektro VG1</a><span class="sp"></span><a class="hlink" href="symboler.html">Symboler</a><a class="hlink" href="#/kort">Huskekort</a><a class="hlink" href="#/formler">Formler</a></header>
 <main id="main"></main>
 <script>
 /* ===================== KJERNE: data, beregning, oppgavegeneratorer ===================== */
@@ -1273,7 +1296,7 @@ LAER.motor = `
 
 LAER.symbol = `
 <h2>Symboler – se etter detaljene</h2>
-<p>Symbolene er et eget «språk». Øv med huskekortene til du kjenner dem igjen med én gang.</p>
+<p>Symbolene er et eget «språk». <a href="symboler.html"><b>✏️ Øv i Symbolmester</b></a> – der tegner du dem på papir og sjekker fasiten.</p>
 <h3>Installasjonssymboler (enlinjeskjema)</h3>
 <div class="symgrid">${SYM_INST.map(id => `<div class="symcell">${SYM[id].svg}<span>${SYM[id].navn}</span></div>`).join('')}</div>
 <div class="regel"><b>Brytere:</b> Sirkel med strek. <b>1 tverrstrek</b> = enpolt, <b>2 tverrstreker</b> = topolt.<br>Streker til <b>begge sider</b> (rett linje) = vekselvender. <b>To armer opp (V-form)</b> = kronevender.</div>
@@ -1782,7 +1805,7 @@ function forside() {
   <section><h2>Planen</h2><div class="dager"><div><h3>Dag 1 – grunnlaget</h3><ul class="oktliste">${dag(1)}</ul></div><div><h3>Dag 2 – kabler og styring</h3><ul class="oktliste">${dag(2)}</ul></div></div></section>
   <section><h2>Temaer – øv fritt</h2><div class="temagrid">${TOPICS.map(t => `<a class="tema" href="#/tema/${t.id}"><span class="tikon">${t.ikon}</span><span class="tnavn">${t.navn}</span>${mestBar(temaMestring(t))}</a>`).join('')}</div></section>
   <section><h2>Verktøy</h2><div class="verktoy">
-    <a href="#/kort" class="vk">🃏<span>Huskekort</span></a><a href="#/kabel" class="vk">🔌<span>Kabelberegning (hele skjemaet)</span></a><a href="#/sim" class="vk">🎛️<span>Styrestrøm-simulator</span></a><a href="#/tegn" class="vk">✏️<span>Tegneoppgaver</span></a><a href="#/heftet" class="vk">📘<span>Oppgaver fra heftet</span></a><a href="#/formler" class="vk">📄<span>Formler og tabeller</span></a><a href="#/prove" class="vk">📝<span>Generalprøve</span></a></div></section>
+    <a href="symboler.html" class="vk">✏️<span>Symbolmester (spill)</span></a><a href="#/kort" class="vk">🃏<span>Huskekort</span></a><a href="#/kabel" class="vk">🔌<span>Kabelberegning (hele skjemaet)</span></a><a href="#/sim" class="vk">🎛️<span>Styrestrøm-simulator</span></a><a href="#/tegn" class="vk">✏️<span>Tegneoppgaver</span></a><a href="#/heftet" class="vk">📘<span>Oppgaver fra heftet</span></a><a href="#/formler" class="vk">📄<span>Formler og tabeller</span></a><a href="#/prove" class="vk">📝<span>Generalprøve</span></a></div></section>
   <section class="tipsboks"><h2>Slik får du mest ut av dette</h2><ul>
   <li>📱 Ha <b>kalkulatoren</b> og <b>papir</b> ved siden av deg. Skriv utregningene – det er det du gjør på prøven.</li>
   <li>🧠 Prøv selv før du trykker hint. Det er når du strever litt at du lærer mest.</li>
